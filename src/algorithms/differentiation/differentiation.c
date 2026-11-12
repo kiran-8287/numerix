@@ -184,9 +184,54 @@ static numerix_status deriv(numerix_function function, void *data, double x,
     numerix_error_clear(error);
     return NUMERIX_STATUS_SUCCESS;
 }
-numerix_status numerix_diff_forward(numerix_function f,void*d,double x,double h,const numerix_options*o,numerix_result*r,numerix_error*e){return deriv(f,d,x,h,o,r,e,FORWARD);}
-numerix_status numerix_diff_backward(numerix_function f,void*d,double x,double h,const numerix_options*o,numerix_result*r,numerix_error*e){return deriv(f,d,x,h,o,r,e,BACKWARD);}
-numerix_status numerix_diff_central(numerix_function f,void*d,double x,double h,const numerix_options*o,numerix_result*r,numerix_error*e){return deriv(f,d,x,h,o,r,e,CENTRAL);}
-numerix_status numerix_diff_central_five_point(numerix_function f,void*d,double x,double h,const numerix_options*o,numerix_result*r,numerix_error*e){return deriv(f,d,x,h,o,r,e,FIVE);}
-numerix_status numerix_diff_richardson(numerix_function f,void*d,double x,double h,const numerix_options*o,numerix_result*r,numerix_error*e){return deriv(f,d,x,h,o,r,e,RICHARDSON);}
-numerix_status numerix_diff_second(numerix_function f,void*d,double x,double h,const numerix_options*o,numerix_result*r,numerix_error*e){return deriv(f,d,x,h,o,r,e,SECOND);}
+numerix_status numerix_diff_forward(
+    numerix_function function, void *user_data, double x, double step,
+    const numerix_options *options, numerix_result *result,
+    numerix_error *error)
+{
+    return deriv(function, user_data, x, step, options, result, error,
+                 FORWARD);
+}
+
+numerix_status numerix_diff_backward(
+    numerix_function function, void *user_data, double x, double step,
+    const numerix_options *options, numerix_result *result,
+    numerix_error *error)
+{
+    return deriv(function, user_data, x, step, options, result, error,
+                 BACKWARD);
+}
+
+numerix_status numerix_diff_central(
+    numerix_function function, void *user_data, double x, double step,
+    const numerix_options *options, numerix_result *result,
+    numerix_error *error)
+{
+    return deriv(function, user_data, x, step, options, result, error,
+                 CENTRAL);
+}
+
+numerix_status numerix_diff_central_five_point(
+    numerix_function function, void *user_data, double x, double step,
+    const numerix_options *options, numerix_result *result,
+    numerix_error *error)
+{
+    return deriv(function, user_data, x, step, options, result, error, FIVE);
+}
+
+numerix_status numerix_diff_richardson(
+    numerix_function function, void *user_data, double x, double step,
+    const numerix_options *options, numerix_result *result,
+    numerix_error *error)
+{
+    return deriv(function, user_data, x, step, options, result, error,
+                 RICHARDSON);
+}
+
+numerix_status numerix_diff_second(
+    numerix_function function, void *user_data, double x, double step,
+    const numerix_options *options, numerix_result *result,
+    numerix_error *error)
+{
+    return deriv(function, user_data, x, step, options, result, error, SECOND);
+}

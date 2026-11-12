@@ -10,16 +10,213 @@ static numerix_status bad(numerix_error *error, numerix_status status,
     numerix_error_set(error, status, message);
     return status;
 }
-static int vecok(const numerix_vector*v){size_t i;if(!v||!v->data||!v->size)return 0;for(i=0;i<v->size;i++)if(!isfinite(v->data[i]))return 0;return 1;}
-static int matok(const numerix_matrix*m){size_t i,n;if(!m||!m->data||!m->rows||!m->columns||m->rows>SIZE_MAX/m->columns)return 0;n=m->rows*m->columns;for(i=0;i<n;i++)if(!isfinite(m->data[i]))return 0;return 1;}
-numerix_status numerix_vector_create(size_t n,numerix_vector**out,numerix_error*e){numerix_vector*v;if(!out)return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"vector output required");*out=NULL;if(!n||n>SIZE_MAX/sizeof(double))return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"invalid vector size");v=malloc(sizeof(*v));if(!v)return bad(e,NUMERIX_STATUS_ALLOCATION_FAILURE,"vector allocation failed");v->data=calloc(n,sizeof(double));if(!v->data){free(v);return bad(e,NUMERIX_STATUS_ALLOCATION_FAILURE,"vector data allocation failed");}v->size=n;*out=v;numerix_error_clear(e);return NUMERIX_STATUS_SUCCESS;}
-void numerix_vector_destroy(numerix_vector*v){if(v){free(v->data);free(v);}}
-numerix_status numerix_vector_copy(const numerix_vector*a,numerix_vector**out,numerix_error*e){numerix_status s;if(!out)return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"vector output required");*out=NULL;if(!vecok(a))return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"invalid vector");s=numerix_vector_create(a->size,out,e);if(!s)memcpy((*out)->data,a->data,a->size*sizeof(double));return s;}
-static numerix_status vbin(const numerix_vector*a,const numerix_vector*b,numerix_vector**out,numerix_error*e,double sign){size_t i;numerix_status s;if(!out)return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"vector output required");*out=NULL;if(!vecok(a)||!vecok(b)||a->size!=b->size)return bad(e,NUMERIX_STATUS_INVALID_DIMENSIONS,"vectors must be valid and have equal sizes");s=numerix_vector_create(a->size,out,e);if(s)return s;for(i=0;i<a->size;i++){(*out)->data[i]=a->data[i]+sign*b->data[i];if(!isfinite((*out)->data[i])){numerix_vector_destroy(*out);*out=NULL;return bad(e,NUMERIX_STATUS_NUMERICAL_FAILURE,"vector operation overflow");}}return NUMERIX_STATUS_SUCCESS;}
-numerix_status numerix_vector_add(const numerix_vector*a,const numerix_vector*b,numerix_vector**o,numerix_error*e){return vbin(a,b,o,e,1);}
-numerix_status numerix_vector_subtract(const numerix_vector*a,const numerix_vector*b,numerix_vector**o,numerix_error*e){return vbin(a,b,o,e,-1);}
-numerix_status numerix_vector_scale(const numerix_vector*a,double c,numerix_vector**o,numerix_error*e){size_t i;numerix_status s;if(!o)return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"vector output required");*o=NULL;if(!vecok(a)||!isfinite(c))return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"invalid vector or scalar");s=numerix_vector_create(a->size,o,e);if(s)return s;for(i=0;i<a->size;i++){(*o)->data[i]=a->data[i]*c;if(!isfinite((*o)->data[i])){numerix_vector_destroy(*o);*o=NULL;return bad(e,NUMERIX_STATUS_NUMERICAL_FAILURE,"vector scaling overflow");}}return NUMERIX_STATUS_SUCCESS;}
-numerix_status numerix_vector_dot(const numerix_vector*a,const numerix_vector*b,double*out,numerix_error*e){size_t i;double sum=0,c=0,y,t;if(!vecok(a)||!vecok(b)||a->size!=b->size||!out)return bad(e,NUMERIX_STATUS_INVALID_DIMENSIONS,"invalid vectors or output");for(i=0;i<a->size;i++){y=a->data[i]*b->data[i]-c;t=sum+y;c=(t-sum)-y;sum=t;}if(!isfinite(sum))return bad(e,NUMERIX_STATUS_NUMERICAL_FAILURE,"dot product overflow");*out=sum;numerix_error_clear(e);return NUMERIX_STATUS_SUCCESS;}
+static int vecok(const numerix_vector *vector)
+{
+    size_t index;
+
+    if (vector == NULL || vector->data == NULL || vector->size == 0U) {
+        return 0;
+    }
+    for (index = 0; index < vector->size; ++index) {
+        if (!isfinite(vector->data[index])) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+static int matok(const numerix_matrix *matrix)
+{
+    size_t index;
+    size_t element_count;
+
+    if (matrix == NULL || matrix->data == NULL || matrix->rows == 0U ||
+        matrix->columns == 0U || matrix->rows > SIZE_MAX / matrix->columns) {
+        return 0;
+    }
+    element_count = matrix->rows * matrix->columns;
+    for (index = 0; index < element_count; ++index) {
+        if (!isfinite(matrix->data[index])) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+numerix_status numerix_vector_create(
+    size_t size, numerix_vector **out, numerix_error *error)
+{
+    numerix_vector *vector;
+
+    if (out == NULL) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "vector output required");
+    }
+    *out = NULL;
+    if (size == 0U || size > SIZE_MAX / sizeof(double)) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "invalid vector size");
+    }
+
+    vector = malloc(sizeof(*vector));
+    if (vector == NULL) {
+        return bad(error, NUMERIX_STATUS_ALLOCATION_FAILURE,
+                   "vector allocation failed");
+    }
+    vector->data = calloc(size, sizeof(double));
+    if (vector->data == NULL) {
+        free(vector);
+        return bad(error, NUMERIX_STATUS_ALLOCATION_FAILURE,
+                   "vector data allocation failed");
+    }
+
+    vector->size = size;
+    *out = vector;
+    numerix_error_clear(error);
+    return NUMERIX_STATUS_SUCCESS;
+}
+
+void numerix_vector_destroy(numerix_vector *vector)
+{
+    if (vector != NULL) {
+        free(vector->data);
+        free(vector);
+    }
+}
+
+numerix_status numerix_vector_copy(
+    const numerix_vector *source, numerix_vector **out,
+    numerix_error *error)
+{
+    numerix_status status;
+
+    if (out == NULL) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "vector output required");
+    }
+    *out = NULL;
+    if (!vecok(source)) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "invalid vector");
+    }
+
+    status = numerix_vector_create(source->size, out, error);
+    if (status == NUMERIX_STATUS_SUCCESS) {
+        memcpy((*out)->data, source->data, source->size * sizeof(double));
+    }
+    return status;
+}
+
+static numerix_status vbin(
+    const numerix_vector *left, const numerix_vector *right,
+    numerix_vector **out, numerix_error *error, double sign)
+{
+    size_t index;
+    numerix_status status;
+
+    if (out == NULL) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "vector output required");
+    }
+    *out = NULL;
+    if (!vecok(left) || !vecok(right) || left->size != right->size) {
+        return bad(error, NUMERIX_STATUS_INVALID_DIMENSIONS,
+                   "vectors must be valid and have equal sizes");
+    }
+
+    status = numerix_vector_create(left->size, out, error);
+    if (status != NUMERIX_STATUS_SUCCESS) {
+        return status;
+    }
+    for (index = 0; index < left->size; ++index) {
+        (*out)->data[index] = left->data[index] + sign * right->data[index];
+        if (!isfinite((*out)->data[index])) {
+            numerix_vector_destroy(*out);
+            *out = NULL;
+            return bad(error, NUMERIX_STATUS_NUMERICAL_FAILURE,
+                       "vector operation overflow");
+        }
+    }
+    return NUMERIX_STATUS_SUCCESS;
+}
+
+numerix_status numerix_vector_add(
+    const numerix_vector *left, const numerix_vector *right,
+    numerix_vector **out, numerix_error *error)
+{
+    return vbin(left, right, out, error, 1.0);
+}
+
+numerix_status numerix_vector_subtract(
+    const numerix_vector *left, const numerix_vector *right,
+    numerix_vector **out, numerix_error *error)
+{
+    return vbin(left, right, out, error, -1.0);
+}
+
+numerix_status numerix_vector_scale(
+    const numerix_vector *source, double scalar, numerix_vector **out,
+    numerix_error *error)
+{
+    size_t index;
+    numerix_status status;
+
+    if (out == NULL) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "vector output required");
+    }
+    *out = NULL;
+    if (!vecok(source) || !isfinite(scalar)) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "invalid vector or scalar");
+    }
+
+    status = numerix_vector_create(source->size, out, error);
+    if (status != NUMERIX_STATUS_SUCCESS) {
+        return status;
+    }
+    for (index = 0; index < source->size; ++index) {
+        (*out)->data[index] = source->data[index] * scalar;
+        if (!isfinite((*out)->data[index])) {
+            numerix_vector_destroy(*out);
+            *out = NULL;
+            return bad(error, NUMERIX_STATUS_NUMERICAL_FAILURE,
+                       "vector scaling overflow");
+        }
+    }
+    return NUMERIX_STATUS_SUCCESS;
+}
+
+numerix_status numerix_vector_dot(
+    const numerix_vector *left, const numerix_vector *right, double *out,
+    numerix_error *error)
+{
+    size_t index;
+    double sum = 0.0;
+    double compensation = 0.0;
+    double adjusted_value;
+    double next_sum;
+
+    if (!vecok(left) || !vecok(right) || left->size != right->size ||
+        out == NULL) {
+        return bad(error, NUMERIX_STATUS_INVALID_DIMENSIONS,
+                   "invalid vectors or output");
+    }
+    for (index = 0; index < left->size; ++index) {
+        adjusted_value = left->data[index] * right->data[index] - compensation;
+        next_sum = sum + adjusted_value;
+        compensation = (next_sum - sum) - adjusted_value;
+        sum = next_sum;
+    }
+    if (!isfinite(sum)) {
+        return bad(error, NUMERIX_STATUS_NUMERICAL_FAILURE,
+                   "dot product overflow");
+    }
+
+    *out = sum;
+    numerix_error_clear(error);
+    return NUMERIX_STATUS_SUCCESS;
+}
 double numerix_vector_norm2(const numerix_vector *vector)
 {
     size_t index;
@@ -47,17 +244,289 @@ double numerix_vector_norm2(const numerix_vector *vector)
     }
     return scale == 0.0 ? 0.0 : scale * sqrt(sum_squares);
 }
-double numerix_vector_norm_inf(const numerix_vector*a){size_t i;double m=0;if(!vecok(a))return NAN;for(i=0;i<a->size;i++)if(fabs(a->data[i])>m)m=fabs(a->data[i]);return m;}
-numerix_status numerix_matrix_create(size_t r,size_t c,numerix_matrix**out,numerix_error*e){numerix_matrix*m;size_t n;if(!out)return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"matrix output required");*out=NULL;if(!r||!c||r>SIZE_MAX/c||(n=r*c)>SIZE_MAX/sizeof(double))return bad(e,NUMERIX_STATUS_INVALID_DIMENSIONS,"invalid matrix dimensions");m=malloc(sizeof(*m));if(!m)return bad(e,NUMERIX_STATUS_ALLOCATION_FAILURE,"matrix allocation failed");m->data=calloc(n,sizeof(double));if(!m->data){free(m);return bad(e,NUMERIX_STATUS_ALLOCATION_FAILURE,"matrix data allocation failed");}m->rows=r;m->columns=c;*out=m;numerix_error_clear(e);return NUMERIX_STATUS_SUCCESS;}
-void numerix_matrix_destroy(numerix_matrix*m){if(m){free(m->data);free(m);}}
-numerix_status numerix_matrix_copy(const numerix_matrix*a,numerix_matrix**out,numerix_error*e){numerix_status s;if(!out)return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"matrix output required");*out=NULL;if(!matok(a))return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"invalid matrix");s=numerix_matrix_create(a->rows,a->columns,out,e);if(!s)memcpy((*out)->data,a->data,a->rows*a->columns*sizeof(double));return s;}
-static numerix_status mbin(const numerix_matrix*a,const numerix_matrix*b,numerix_matrix**out,numerix_error*e,double sign){size_t i,n;numerix_status s;if(!out)return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"matrix output required");*out=NULL;if(!matok(a)||!matok(b)||a->rows!=b->rows||a->columns!=b->columns)return bad(e,NUMERIX_STATUS_INVALID_DIMENSIONS,"matrices must have equal dimensions");s=numerix_matrix_create(a->rows,a->columns,out,e);if(s)return s;n=a->rows*a->columns;for(i=0;i<n;i++){(*out)->data[i]=a->data[i]+sign*b->data[i];if(!isfinite((*out)->data[i])){numerix_matrix_destroy(*out);*out=NULL;return bad(e,NUMERIX_STATUS_NUMERICAL_FAILURE,"matrix operation overflow");}}return NUMERIX_STATUS_SUCCESS;}
-numerix_status numerix_matrix_add(const numerix_matrix*a,const numerix_matrix*b,numerix_matrix**o,numerix_error*e){return mbin(a,b,o,e,1);}
-numerix_status numerix_matrix_subtract(const numerix_matrix*a,const numerix_matrix*b,numerix_matrix**o,numerix_error*e){return mbin(a,b,o,e,-1);}
-numerix_status numerix_matrix_scale(const numerix_matrix*a,double c,numerix_matrix**out,numerix_error*e){size_t i,n;numerix_status s;if(!out)return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"matrix output required");*out=NULL;if(!matok(a)||!isfinite(c))return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"invalid matrix or scalar");s=numerix_matrix_create(a->rows,a->columns,out,e);if(s)return s;n=a->rows*a->columns;for(i=0;i<n;i++){(*out)->data[i]=a->data[i]*c;if(!isfinite((*out)->data[i])){numerix_matrix_destroy(*out);*out=NULL;return bad(e,NUMERIX_STATUS_NUMERICAL_FAILURE,"matrix scaling overflow");}}return NUMERIX_STATUS_SUCCESS;}
-numerix_status numerix_matrix_multiply(const numerix_matrix*a,const numerix_matrix*b,numerix_matrix**out,numerix_error*e){size_t i,j,k;numerix_status s;if(!out)return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"matrix output required");*out=NULL;if(!matok(a)||!matok(b)||a->columns!=b->rows)return bad(e,NUMERIX_STATUS_INVALID_DIMENSIONS,"incompatible matrix dimensions");s=numerix_matrix_create(a->rows,b->columns,out,e);if(s)return s;for(i=0;i<a->rows;i++)for(k=0;k<a->columns;k++)for(j=0;j<b->columns;j++)(*out)->data[i*b->columns+j]+=a->data[i*a->columns+k]*b->data[k*b->columns+j];for(i=0;i<a->rows*b->columns;i++)if(!isfinite((*out)->data[i])){numerix_matrix_destroy(*out);*out=NULL;return bad(e,NUMERIX_STATUS_NUMERICAL_FAILURE,"matrix product overflow");}return NUMERIX_STATUS_SUCCESS;}
-numerix_status numerix_matrix_transpose(const numerix_matrix*a,numerix_matrix**out,numerix_error*e){size_t i,j;numerix_status s;if(!out)return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"matrix output required");*out=NULL;if(!matok(a))return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"invalid matrix");s=numerix_matrix_create(a->columns,a->rows,out,e);if(s)return s;for(i=0;i<a->rows;i++)for(j=0;j<a->columns;j++)(*out)->data[j*a->rows+i]=a->data[i*a->columns+j];return NUMERIX_STATUS_SUCCESS;}
-numerix_status numerix_matrix_vector_multiply(const numerix_matrix*a,const numerix_vector*x,numerix_vector**out,numerix_error*e){size_t i,j;numerix_status s;if(!out)return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"output required");*out=NULL;if(!matok(a)||!vecok(x)||a->columns!=x->size)return bad(e,NUMERIX_STATUS_INVALID_DIMENSIONS,"incompatible matrix and vector");s=numerix_vector_create(a->rows,out,e);if(s)return s;for(i=0;i<a->rows;i++){for(j=0;j<a->columns;j++)(*out)->data[i]+=a->data[i*a->columns+j]*x->data[j];if(!isfinite((*out)->data[i])){numerix_vector_destroy(*out);*out=NULL;return bad(e,NUMERIX_STATUS_NUMERICAL_FAILURE,"matrix-vector product overflow");}}return NUMERIX_STATUS_SUCCESS;}
+double numerix_vector_norm_inf(const numerix_vector *vector)
+{
+    size_t index;
+    double maximum = 0.0;
+
+    if (!vecok(vector)) {
+        return NAN;
+    }
+    for (index = 0; index < vector->size; ++index) {
+        if (fabs(vector->data[index]) > maximum) {
+            maximum = fabs(vector->data[index]);
+        }
+    }
+    return maximum;
+}
+
+numerix_status numerix_matrix_create(
+    size_t rows, size_t columns, numerix_matrix **out,
+    numerix_error *error)
+{
+    numerix_matrix *matrix;
+    size_t element_count;
+
+    if (out == NULL) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "matrix output required");
+    }
+    *out = NULL;
+    if (rows == 0U || columns == 0U || rows > SIZE_MAX / columns ||
+        (element_count = rows * columns) > SIZE_MAX / sizeof(double)) {
+        return bad(error, NUMERIX_STATUS_INVALID_DIMENSIONS,
+                   "invalid matrix dimensions");
+    }
+
+    matrix = malloc(sizeof(*matrix));
+    if (matrix == NULL) {
+        return bad(error, NUMERIX_STATUS_ALLOCATION_FAILURE,
+                   "matrix allocation failed");
+    }
+    matrix->data = calloc(element_count, sizeof(double));
+    if (matrix->data == NULL) {
+        free(matrix);
+        return bad(error, NUMERIX_STATUS_ALLOCATION_FAILURE,
+                   "matrix data allocation failed");
+    }
+
+    matrix->rows = rows;
+    matrix->columns = columns;
+    *out = matrix;
+    numerix_error_clear(error);
+    return NUMERIX_STATUS_SUCCESS;
+}
+
+void numerix_matrix_destroy(numerix_matrix *matrix)
+{
+    if (matrix != NULL) {
+        free(matrix->data);
+        free(matrix);
+    }
+}
+
+numerix_status numerix_matrix_copy(
+    const numerix_matrix *source, numerix_matrix **out,
+    numerix_error *error)
+{
+    numerix_status status;
+
+    if (out == NULL) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "matrix output required");
+    }
+    *out = NULL;
+    if (!matok(source)) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "invalid matrix");
+    }
+
+    status = numerix_matrix_create(source->rows, source->columns, out, error);
+    if (status == NUMERIX_STATUS_SUCCESS) {
+        memcpy((*out)->data, source->data,
+               source->rows * source->columns * sizeof(double));
+    }
+    return status;
+}
+
+static numerix_status mbin(
+    const numerix_matrix *left, const numerix_matrix *right,
+    numerix_matrix **out, numerix_error *error, double sign)
+{
+    size_t index;
+    size_t element_count;
+    numerix_status status;
+
+    if (out == NULL) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "matrix output required");
+    }
+    *out = NULL;
+    if (!matok(left) || !matok(right) || left->rows != right->rows ||
+        left->columns != right->columns) {
+        return bad(error, NUMERIX_STATUS_INVALID_DIMENSIONS,
+                   "matrices must have equal dimensions");
+    }
+
+    status = numerix_matrix_create(left->rows, left->columns, out, error);
+    if (status != NUMERIX_STATUS_SUCCESS) {
+        return status;
+    }
+    element_count = left->rows * left->columns;
+    for (index = 0; index < element_count; ++index) {
+        (*out)->data[index] = left->data[index] + sign * right->data[index];
+        if (!isfinite((*out)->data[index])) {
+            numerix_matrix_destroy(*out);
+            *out = NULL;
+            return bad(error, NUMERIX_STATUS_NUMERICAL_FAILURE,
+                       "matrix operation overflow");
+        }
+    }
+    return NUMERIX_STATUS_SUCCESS;
+}
+
+numerix_status numerix_matrix_add(
+    const numerix_matrix *left, const numerix_matrix *right,
+    numerix_matrix **out, numerix_error *error)
+{
+    return mbin(left, right, out, error, 1.0);
+}
+
+numerix_status numerix_matrix_subtract(
+    const numerix_matrix *left, const numerix_matrix *right,
+    numerix_matrix **out, numerix_error *error)
+{
+    return mbin(left, right, out, error, -1.0);
+}
+
+numerix_status numerix_matrix_scale(
+    const numerix_matrix *source, double scalar, numerix_matrix **out,
+    numerix_error *error)
+{
+    size_t index;
+    size_t element_count;
+    numerix_status status;
+
+    if (out == NULL) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "matrix output required");
+    }
+    *out = NULL;
+    if (!matok(source) || !isfinite(scalar)) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "invalid matrix or scalar");
+    }
+
+    status = numerix_matrix_create(source->rows, source->columns, out, error);
+    if (status != NUMERIX_STATUS_SUCCESS) {
+        return status;
+    }
+    element_count = source->rows * source->columns;
+    for (index = 0; index < element_count; ++index) {
+        (*out)->data[index] = source->data[index] * scalar;
+        if (!isfinite((*out)->data[index])) {
+            numerix_matrix_destroy(*out);
+            *out = NULL;
+            return bad(error, NUMERIX_STATUS_NUMERICAL_FAILURE,
+                       "matrix scaling overflow");
+        }
+    }
+    return NUMERIX_STATUS_SUCCESS;
+}
+
+numerix_status numerix_matrix_multiply(
+    const numerix_matrix *left, const numerix_matrix *right,
+    numerix_matrix **out, numerix_error *error)
+{
+    size_t row;
+    size_t column;
+    size_t inner;
+    size_t element_count;
+    numerix_status status;
+
+    if (out == NULL) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "matrix output required");
+    }
+    *out = NULL;
+    if (!matok(left) || !matok(right) || left->columns != right->rows) {
+        return bad(error, NUMERIX_STATUS_INVALID_DIMENSIONS,
+                   "incompatible matrix dimensions");
+    }
+
+    status = numerix_matrix_create(left->rows, right->columns, out, error);
+    if (status != NUMERIX_STATUS_SUCCESS) {
+        return status;
+    }
+    for (row = 0; row < left->rows; ++row) {
+        for (inner = 0; inner < left->columns; ++inner) {
+            for (column = 0; column < right->columns; ++column) {
+                (*out)->data[row * right->columns + column] +=
+                    left->data[row * left->columns + inner] *
+                    right->data[inner * right->columns + column];
+            }
+        }
+    }
+
+    element_count = left->rows * right->columns;
+    for (row = 0; row < element_count; ++row) {
+        if (!isfinite((*out)->data[row])) {
+            numerix_matrix_destroy(*out);
+            *out = NULL;
+            return bad(error, NUMERIX_STATUS_NUMERICAL_FAILURE,
+                       "matrix product overflow");
+        }
+    }
+    return NUMERIX_STATUS_SUCCESS;
+}
+
+numerix_status numerix_matrix_transpose(
+    const numerix_matrix *source, numerix_matrix **out,
+    numerix_error *error)
+{
+    size_t row;
+    size_t column;
+    numerix_status status;
+
+    if (out == NULL) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "output required");
+    }
+    *out = NULL;
+    if (!matok(source)) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "invalid matrix");
+    }
+
+    status = numerix_matrix_create(source->columns, source->rows, out, error);
+    if (status != NUMERIX_STATUS_SUCCESS) {
+        return status;
+    }
+    for (row = 0; row < source->rows; ++row) {
+        for (column = 0; column < source->columns; ++column) {
+            (*out)->data[column * source->rows + row] =
+                source->data[row * source->columns + column];
+        }
+    }
+    return NUMERIX_STATUS_SUCCESS;
+}
+
+numerix_status numerix_matrix_vector_multiply(
+    const numerix_matrix *matrix, const numerix_vector *vector,
+    numerix_vector **out, numerix_error *error)
+{
+    size_t row;
+    size_t column;
+    numerix_status status;
+
+    if (out == NULL) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT, "output required");
+    }
+    *out = NULL;
+    if (!matok(matrix) || !vecok(vector) || matrix->columns != vector->size) {
+        return bad(error, NUMERIX_STATUS_INVALID_DIMENSIONS,
+                   "incompatible matrix and vector");
+    }
+
+    status = numerix_vector_create(matrix->rows, out, error);
+    if (status != NUMERIX_STATUS_SUCCESS) {
+        return status;
+    }
+    for (row = 0; row < matrix->rows; ++row) {
+        for (column = 0; column < matrix->columns; ++column) {
+            (*out)->data[row] +=
+                matrix->data[row * matrix->columns + column] *
+                vector->data[column];
+        }
+        if (!isfinite((*out)->data[row])) {
+            numerix_vector_destroy(*out);
+            *out = NULL;
+            return bad(error, NUMERIX_STATUS_NUMERICAL_FAILURE,
+                       "matrix-vector product overflow");
+        }
+    }
+    return NUMERIX_STATUS_SUCCESS;
+}
 
 static numerix_status lu_raw(const numerix_matrix *matrix, double absolute_tolerance,
                              numerix_lu *lu, numerix_error *error)
@@ -181,8 +650,39 @@ cleanup:
     numerix_lu_destroy(lu);
     return bad(error, status, failure_message);
 }
-void numerix_lu_destroy(numerix_lu*l){if(l){free(l->data);free(l->permutation);memset(l,0,sizeof(*l));}}
-numerix_status numerix_lu_decompose(const numerix_matrix*a,const numerix_options*o,numerix_lu*l,numerix_error*e){numerix_options opt;numerix_status s;if(!l)return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"LU output is required");memset(l,0,sizeof(*l));if(o)opt=*o;else numerix_options_init(&opt);s=numerix_options_validate(&opt,e);if(s)return s;return lu_raw(a,opt.absolute_tolerance,l,e);}
+void numerix_lu_destroy(numerix_lu *lu)
+{
+    if (lu != NULL) {
+        free(lu->data);
+        free(lu->permutation);
+        memset(lu, 0, sizeof(*lu));
+    }
+}
+
+numerix_status numerix_lu_decompose(
+    const numerix_matrix *matrix, const numerix_options *options,
+    numerix_lu *lu, numerix_error *error)
+{
+    numerix_options normalized_options;
+    numerix_status status;
+
+    if (lu == NULL) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "LU output is required");
+    }
+    memset(lu, 0, sizeof(*lu));
+    if (options != NULL) {
+        normalized_options = *options;
+    } else {
+        numerix_options_init(&normalized_options);
+    }
+
+    status = numerix_options_validate(&normalized_options, error);
+    if (status != NUMERIX_STATUS_SUCCESS) {
+        return status;
+    }
+    return lu_raw(matrix, normalized_options.absolute_tolerance, lu, error);
+}
 numerix_status numerix_lu_solve(const numerix_lu *lu, const numerix_vector *right,
                                numerix_vector **solution, numerix_error *error)
 {
@@ -245,8 +745,76 @@ numerix_status numerix_lu_solve(const numerix_lu *lu, const numerix_vector *righ
     numerix_error_clear(error);
     return NUMERIX_STATUS_SUCCESS;
 }
-static numerix_status residual_norm(const numerix_matrix*a,const numerix_vector*x,const numerix_vector*b,double*out,numerix_error*e){size_t i,j;double norm=0;if(!out)return NUMERIX_STATUS_SUCCESS;for(i=0;i<a->rows;i++){double v=-b->data[i];for(j=0;j<a->columns;j++)v+=a->data[i*a->columns+j]*x->data[j];if(fabs(v)>norm)norm=fabs(v);}*out=norm;if(!isfinite(norm))return bad(e,NUMERIX_STATUS_NUMERICAL_FAILURE,"residual overflow");return NUMERIX_STATUS_SUCCESS;}
-numerix_status numerix_linear_solve_gaussian(const numerix_matrix*a,const numerix_vector*b,const numerix_options*o,numerix_vector**x,double*res,numerix_error*e){numerix_lu lu;numerix_options opt;numerix_status s;if(!x)return bad(e,NUMERIX_STATUS_INVALID_ARGUMENT,"solution output required");*x=NULL;if(!matok(a)||!vecok(b)||a->rows!=a->columns||b->size!=a->rows)return bad(e,NUMERIX_STATUS_INVALID_DIMENSIONS,"linear system must be square and dimensionally compatible");if(o)opt=*o;else numerix_options_init(&opt);s=numerix_options_validate(&opt,e);if(s)return s;s=lu_raw(a,opt.absolute_tolerance,&lu,e);if(s)return s;s=numerix_lu_solve(&lu,b,x,e);numerix_lu_destroy(&lu);if(!s)s=residual_norm(a,*x,b,res,e);return s;}
+static numerix_status residual_norm(
+    const numerix_matrix *matrix, const numerix_vector *solution,
+    const numerix_vector *right, double *out, numerix_error *error)
+{
+    size_t row;
+    size_t column;
+    double norm = 0.0;
+
+    if (out == NULL) {
+        return NUMERIX_STATUS_SUCCESS;
+    }
+    for (row = 0; row < matrix->rows; ++row) {
+        double value = -right->data[row];
+
+        for (column = 0; column < matrix->columns; ++column) {
+            value += matrix->data[row * matrix->columns + column] *
+                     solution->data[column];
+        }
+        if (fabs(value) > norm) {
+            norm = fabs(value);
+        }
+    }
+    *out = norm;
+    if (!isfinite(norm)) {
+        return bad(error, NUMERIX_STATUS_NUMERICAL_FAILURE,
+                   "residual overflow");
+    }
+    return NUMERIX_STATUS_SUCCESS;
+}
+
+numerix_status numerix_linear_solve_gaussian(
+    const numerix_matrix *matrix, const numerix_vector *right,
+    const numerix_options *options, numerix_vector **solution,
+    double *residual, numerix_error *error)
+{
+    numerix_lu lu;
+    numerix_options normalized_options;
+    numerix_status status;
+
+    if (solution == NULL) {
+        return bad(error, NUMERIX_STATUS_INVALID_ARGUMENT,
+                   "solution output required");
+    }
+    *solution = NULL;
+    if (!matok(matrix) || !vecok(right) || matrix->rows != matrix->columns ||
+        right->size != matrix->rows) {
+        return bad(error, NUMERIX_STATUS_INVALID_DIMENSIONS,
+                   "linear system must be square and dimensionally compatible");
+    }
+    if (options != NULL) {
+        normalized_options = *options;
+    } else {
+        numerix_options_init(&normalized_options);
+    }
+
+    status = numerix_options_validate(&normalized_options, error);
+    if (status != NUMERIX_STATUS_SUCCESS) {
+        return status;
+    }
+    status = lu_raw(matrix, normalized_options.absolute_tolerance, &lu, error);
+    if (status != NUMERIX_STATUS_SUCCESS) {
+        return status;
+    }
+    status = numerix_lu_solve(&lu, right, solution, error);
+    numerix_lu_destroy(&lu);
+    if (status == NUMERIX_STATUS_SUCCESS) {
+        status = residual_norm(matrix, *solution, right, residual, error);
+    }
+    return status;
+}
 numerix_status numerix_linear_solve_gauss_jordan(const numerix_matrix *matrix,
                                                  const numerix_vector *right,
                                                  const numerix_options *options,
