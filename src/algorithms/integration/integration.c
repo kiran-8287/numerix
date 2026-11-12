@@ -208,7 +208,7 @@ static numerix_status assess_panel(
         panel->middle_value, panel->right_middle_value, panel->right_value);
     difference = panel->left_integral + panel->right_integral - whole;
     panel->integral = panel->left_integral + panel->right_integral + difference / 15.0;
-    /* Full successive-rule difference is conservative versus the smooth-only /15 model. */
+
     panel->error = fmax(fabs(difference), 16.0 * DBL_EPSILON * fabs(panel->integral));
     if (!isfinite(panel->integral) || !isfinite(panel->error))
     {
@@ -353,7 +353,7 @@ numerix_status numerix_integrate_adaptive_simpson(
         parent = pop_panel(heap, &count);
         if (parent.depth >= maximum_depth)
         {
-            /* Its contribution stays in the global sum; refine other panels. */
+
             continue;
         }
         if (count + 2U > capacity)

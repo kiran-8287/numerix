@@ -30,8 +30,8 @@ int main(void)
     memset(&execution_options, 0, sizeof(execution_options));
     execution_options.explicit_algorithm = NUMERIX_ALGORITHM_BISECTION;
 
-    /* Execute the solve through the recommended execution path.
-       output is stack-allocated; the function fills it in. */
+
+
     numerix_execution_output output;
     memset(&output, 0, sizeof(output));
 
@@ -47,7 +47,7 @@ int main(void)
     printf("Root:      %.12f\n", output.scalar_result.value);
     printf("Residual:  %.3e\n", output.scalar_result.residual);
 
-    /* Diagnostics: analyze the existing execution without changing it. */
+
     memset(&diagnostics_options, 0, sizeof(diagnostics_options));
     diagnostics_options.estimate_root_condition = 1;
 

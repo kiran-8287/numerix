@@ -1,4 +1,4 @@
-/* Fault injection is isolated to a GNU/ELF test binary; no public allocator API. */
+
 #include "../benchmarks/comparison.h"
 
 #include <math.h>

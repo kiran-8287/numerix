@@ -15,9 +15,9 @@ typedef struct phase14c_heaptrace_stats {
     int valid;
 } phase14c_heaptrace_stats;
 
-/* Enable tracking after inputs and reusable objects have been initialized. */
+
 void phase14c_heaptrace_begin(void);
-/* Stop tracking and return the isolated operation-scope counters. */
+
 void phase14c_heaptrace_end(phase14c_heaptrace_stats *stats);
 
 #endif

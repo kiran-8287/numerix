@@ -636,7 +636,7 @@ numerix_status numerix_diagnostics_analyze(
             {
                 report->has_residual = 1;
                 report->absolute_residual = fabs(residual_value);
-                /* Root options have position units; no residual threshold was supplied. */
+
                 report->has_residual_tolerance = 0;
                 report->requested_residual_tolerance = NAN;
                 report->residual_satisfies_tolerance = 0;

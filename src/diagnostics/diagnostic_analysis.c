@@ -25,8 +25,8 @@ static numerix_status analysis_error(
 
 static int has_negative_sign(double value)
 {
-    /* copysign keeps signed-zero semantics without implementation-specific
-       signbit macros that narrow double arguments on some MinGW headers. */
+
+
     return copysign(1.0, value) < 0.0;
 }
 

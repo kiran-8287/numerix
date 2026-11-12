@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
-/* f(x) = x^2 - 2, safeguarded-Newton friendly: bracket [0,2], derivative available. */
+
 static double f(double x, void *user_data)
 {
     (void)user_data;
@@ -51,7 +51,7 @@ int main(void)
     request.problem.root.has_bracket = 1;
     request.problem.root.has_initial = 1;
 
-    /* Recommendation: which algorithm does NUMERIX suggest? */
+
     status = numerix_recommend_algorithm(
         &request, &recommendation, &error);
     if (status != NUMERIX_STATUS_SUCCESS)
@@ -61,7 +61,7 @@ int main(void)
     }
     print_recommendation(&recommendation);
 
-    /* Automatic execution: let NUMERIX pick and run the algorithm. */
+
     status = numerix_root_solve_auto(
         &request, NULL, &result, &report, &error);
     if (status != NUMERIX_STATUS_SUCCESS)

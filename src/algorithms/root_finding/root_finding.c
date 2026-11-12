@@ -96,7 +96,7 @@ static numerix_status finish_root(
     return status;
 }
 
-/* Same bisection/chord/IQI methods as before; interpolation remains safeguarded. */
+
 static numerix_status solve_bracket(
     numerix_function function, void *data, double lower, double upper,
     const numerix_options *input, numerix_result *result, numerix_error *error,
@@ -155,7 +155,7 @@ static numerix_status solve_bracket(
             double midpoint_residual = midpoint == lower ? lower_value :
                 midpoint == upper ? upper_value : NAN;
 
-            /* The bracket already certifies the requested position accuracy. */
+
             result->iterations = iteration;
             return finish_root(result, NUMERIX_STATUS_SUCCESS, midpoint,
                                midpoint_residual, bound, error);
@@ -266,7 +266,7 @@ numerix_status numerix_root_brent(
     return solve_bracket(function, data, lower, upper, options, result, error, 2);
 }
 
-/* An observed contraction estimate, not a certified forward-error bound. */
+
 static double step_estimate(double step, double previous_step)
 {
     double ratio;

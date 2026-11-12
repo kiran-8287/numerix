@@ -12,41 +12,31 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="wordmark" href="#section-introduction">
-      <span class="mark">N<span>∑</span></span><span>NUMERIX<span>Project Showcase · 0.2.0-rc1</span></span>
+      <span>NUMERIX<span>Project Showcase</span></span>
     </a>
-    <a class="version-chip" href="#section-introduction">0.2.0-rc1</a>
-    <nav class="section-nav" aria-label="Main sections">
-      <a href="#section-introduction">Introduction</a>
-      <a href="#motivation">Requirements &amp; Evolution</a>
-      <a href="#section-differentiators">What Makes NUMERIX Special</a>
-      <a href="#section-architecture">Architecture</a>
-      <a href="#section-features">Feature Walkthrough</a>
-      <a href="#section-modules">Numerical Modules</a>
-      <a href="#section-tutorial">C Programming Guide</a>
-      <a href="#section-build">Build &amp; Execute</a>
-      <a href="#section-testing">Testing &amp; Verification</a>
-      <a href="#section-conclusion">Conclusion</a>
-    </nav>
-    <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="mobile-menu">☰ Menu</button>
+    <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open section menu">
+      <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>Sections</span>
+    </button>
   </div>
-  <div class="menu-overlay" id="menu-overlay"></div>
-  <nav class="mobile-menu" id="mobile-menu">
-    <button class="close-button" id="menu-close">✕</button>
-    <h3>Sections</h3>
-    <ul>
-      <li><a href="#section-introduction">1 · Introduction: What is NUMERIX?</a></li>
-      <li><a href="#motivation">2 · Original Requirements &amp; Evolution</a></li>
-      <li><a href="#section-differentiators">3 · What Makes NUMERIX Special</a></li>
-      <li><a href="#section-architecture">4 · Architecture</a></li>
-      <li><a href="#section-features">5 · Feature Walkthrough</a></li>
-      <li><a href="#section-modules">6 · Numerical Modules</a></li>
-      <li><a href="#section-tutorial">7 · C Programming Guide</a></li>
-      <li><a href="#section-build">8 · Build &amp; Execute</a></li>
-      <li><a href="#section-testing">9 · Testing &amp; Verification</a></li>
-      <li><a href="#section-conclusion">10 · Conclusion</a></li>
-    </ul>
-  </nav>
 </header>
+<div class="menu-overlay" id="menu-overlay"></div>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Main sections" aria-hidden="true" inert>
+  <div class="menu-heading"><h2>NUMERIX</h2><button class="close-button" id="menu-close" aria-label="Close section menu">×</button></div>
+  <p class="menu-caption">Project sections</p>
+  <ul>
+    <li><a href="#section-introduction">Introduction</a></li>
+    <li><a href="#motivation">Requirements &amp; Evolution</a></li>
+    <li><a href="#section-differentiators">What Makes NUMERIX Special</a></li>
+    <li><a href="#section-architecture">Architecture</a></li>
+    <li><a href="#section-features">Feature Walkthrough</a></li>
+    <li><a href="#section-modules">Numerical Modules</a></li>
+    <li><a href="#section-tutorial">C Programming Guide</a></li>
+    <li><a href="#section-build">Build &amp; Execute</a></li>
+    <li><a href="#section-testing">Testing &amp; Verification</a></li>
+    <li><a href="#section-conclusion">Conclusion</a></li>
+  </ul>
+</nav>
 <section class="slide hero" id="section-introduction" data-title="NUMERIX">
   <div class="hero-orbit" aria-hidden="true"><svg viewBox="0 0 560 370"><path class="gridline" d="M25 55H535M25 125H535M25 195H535M25 265H535M25 335H535M75 25V345M175 25V345M275 25V345M375 25V345M475 25V345"/><path class="axis" d="M25 230H535"/><path class="trace" d="M28 58C90 72 132 120 176 184S248 300 300 279s85-57 126-86 69-37 108-48"/><circle cx="176" cy="184" r="6"/><circle cx="300" cy="279" r="6"/><circle cx="426" cy="193" r="6"/><text x="35" y="220">f(x) = 0</text><text x="394" y="350">iteration →</text></svg><p>ILLUSTRATIVE CONVERGENCE · NOT MEASUREMENT DATA</p></div>
   <div class="hero-copy"><div class="eyebrow"><i aria-hidden="true">&#8203;</i> C11 NUMERICAL COMPUTING LIBRARY</div><h1>Numerical work.<br><em>Made explicit.</em></h1><p>A compact C library for solving, approximating and investigating mathematical problems—with algorithm selection, managed execution and diagnostics around the numerical core.</p><div class="hero-metrics"><b>7 <small>numerical modules</small></b><b>1 <small>public header</small></b><b>C11 <small>static library</small></b></div><a class="primary-link" href="#motivation">Start the presentation <span>↓</span></a></div>
@@ -136,7 +126,7 @@ if (status != NUMERIX_STATUS_SUCCESS)
 add_executable(app main.c)
 target_link_libraries(app
   PRIVATE NUMERIX::numerix)</code></pre></div></div>
- <div class="callout"><b>CMake + GNU Make</b><span>CMake consumers link <code>NUMERIX::numerix</code>. The Makefile supports <code>make -j all</code>, <code>make test</code>, and <code>make install PREFIX=…</code>.</span><a href="../../documentation/user_guide/installation.md">Install guide ↗</a></div>
+ <div class="callout"><b>CMake + GNU Make</b><span>CMake consumers link <code>NUMERIX::numerix</code>. Use the CMake build commands in Build &amp; Execute to create the static library before compiling an example.</span><a href="../../documentation/user_guide/installation.md">Install guide ↗</a></div>
  <div class="slide-controls"><a href="#ode">← ODEs</a><a href="#section-differentiators">Next →</a></div>
 </section>
 
@@ -164,8 +154,12 @@ target_link_libraries(app
     <div class="section-anchor"></div>
     <div class="eyebrow">5 · Feature walkthrough</div>
     <h2>Every feature, one by one</h2>
-    <p class="intro">Each feature below has its own subsection: the problem it solves, how it works, real API usage, a complete C program, line-by-line explanation, verified output, usefulness, and limitations.</p>
-    <div class="feature-grid" style="margin-bottom:2rem">
+    <p class="intro">Each feature below explains the problem, API, verified behavior, usefulness, and limitations. Run commands compile the corresponding checked-in demo source.</p>
+    <div class="callout"><b>Run the checked-in feature demos.</b><span>Open PowerShell at the NUMERIX repository root and build the static library once. Then use the compile-and-run commands under each complete C example.</span></div>
+    <div class="code-block"><small>PowerShell · Build NUMERIX (once, from repository root)</small><pre><code>cmake -S . -B build/windows-release -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc
+cmake --build build/windows-release --parallel
+</code></pre><button class="copy-button">copy</button></div>
+        <div class="feature-grid" style="margin-bottom:2rem">
       <div class="feature-card"><div class="feature-tag">Feature 1</div><h3>Mathematical expression input</h3><p>Define functions as strings instead of C callbacks.</p><a href="#feature-expression" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
       <div class="feature-card"><div class="feature-tag">Feature 2</div><h3>C callback input</h3><p>The traditional approach: define f(x) in C and pass a function pointer.</p><a href="#feature-callback" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
       <div class="feature-card"><div class="feature-tag">Feature 3</div><h3>Expression vs callback</h3><p>Side-by-side comparison of the two input styles.</p><a href="#feature-comparison" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
@@ -173,19 +167,13 @@ target_link_libraries(app
       <div class="feature-card"><div class="feature-tag">Feature 5</div><h3>Algorithm recommendation</h3><p>Ask NUMERIX which method fits a problem.</p><a href="#feature-recommendation" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
       <div class="feature-card"><div class="feature-tag">Feature 6</div><h3>Automatic selection &amp; execution</h3><p>Let NUMERIX pick and run a method.</p><a href="#feature-auto" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
       <div class="feature-card"><div class="feature-tag">Feature 7</div><h3>Failure classification &amp; fallback</h3><p>Classify failures and try alternatives.</p><a href="#feature-fallback" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
-      <div class="feature-card"><div class="feature-tag">Feature 8</div><h3>Root-solving portfolio</h3><p>Six root methods and when to use each.</p><a href="#feature-roots" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
-      <div class="feature-card"><div class="feature-tag">Feature 9</div><h3>Multiple-root discovery</h3><p>Search an interval for many roots.</p><a href="#feature-discovery" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
-      <div class="feature-card"><div class="feature-tag">Feature 10</div><h3>Execution lifecycle &amp; monitoring</h3><p>State, progress, events, summaries.</p><a href="#feature-execution" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
-      <div class="feature-card"><div class="feature-tag">Feature 11</div><h3>Step-by-step execution</h3><p>Observe intermediate algorithm steps.</p><a href="#feature-steps" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
-      <div class="feature-card"><div class="feature-tag">Feature 12</div><h3>Resource limits &amp; cancellation</h3><p>Iteration/evaluation/time limits and cooperative cancellation.</p><a href="#feature-limits" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
-      <div class="feature-card"><div class="feature-tag">Feature 13</div><h3>Numerical diagnostics</h3><p>Residuals, conditioning, sensitivity, convergence.</p><a href="#feature-diagnostics" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
-      <div class="feature-card"><div class="feature-tag">Feature 14</div><h3>Forward / backward error &amp; conditioning</h3><p>Accuracy concepts with real API.</p><a href="#feature-errors" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
-      <div class="feature-card"><div class="feature-tag">Feature 15</div><h3>Sensitivity &amp; uncertainty propagation</h3><p>Scalar and multivariable sensitivity.</p><a href="#feature-sensitivity" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
-      <div class="feature-card"><div class="feature-tag">Feature 16</div><h3>Reliability &amp; edge-case handling</h3><p>NaN, division by zero, allocation failure, singularity.</p><a href="#feature-reliability" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
-      <div class="feature-card"><div class="feature-tag">Feature 17</div><h3>Memory management &amp; ownership</h3><p>Allocation, destruction, partial cleanup.</p><a href="#feature-memory" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
-      <div class="feature-card"><div class="feature-tag">Feature 18</div><h3>Portability, build &amp; install</h3><p>C11, GCC, Clang, CMake, Make, static library, installation.</p><a href="#feature-portability" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
-      <div class="feature-card"><div class="feature-tag">Feature 19</div><h3>Testing &amp; verification</h3><p>Unit tests, sanitizers, static analysis, consumer tests.</p><a href="#feature-testing" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
-      <div class="feature-card"><div class="feature-tag">Feature 20</div><h3>Benchmarking context</h3><p>Comparative evaluation scope and limits.</p><a href="#feature-benchmarking" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
+      <div class="feature-card"><div class="feature-tag">Feature 8</div><h3>Multiple-root discovery</h3><p>Search an interval for many roots.</p><a href="#feature-discovery" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
+      <div class="feature-card"><div class="feature-tag">Feature 9</div><h3>Step-by-step execution</h3><p>Observe intermediate algorithm steps.</p><a href="#feature-steps" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
+      <div class="feature-card"><div class="feature-tag">Feature 10</div><h3>Numerical diagnostics</h3><p>Residuals, conditioning, sensitivity, convergence.</p><a href="#feature-diagnostics" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
+      <div class="feature-card"><div class="feature-tag">Feature 11</div><h3>Reliability &amp; edge-case handling</h3><p>NaN, division by zero, allocation failure, singularity.</p><a href="#feature-reliability" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
+      <div class="feature-card"><div class="feature-tag">Feature 12</div><h3>Memory management &amp; ownership</h3><p>Allocation, destruction, partial cleanup.</p><a href="#feature-memory" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
+      <div class="feature-card"><div class="feature-tag">Feature 13</div><h3>Portability, build &amp; install</h3><p>C11, GCC, Clang, CMake, Make, static library, installation.</p><a href="#feature-portability" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
+      <div class="feature-card"><div class="feature-tag">Feature 14</div><h3>Benchmarking context</h3><p>Comparative evaluation scope and limits.</p><a href="#feature-benchmarking" class="api" style="text-decoration:none;color:var(--teal-dark)">Go →</a></div>
     </div>
   </section>
 
@@ -260,7 +248,9 @@ int main(void)
     printf("Integral of sin(x) 0→pi: %.10f (expected 2.0000000000)\n", result.value);
     return 0;
 }
-</pre><button class="copy-button">copy</button></div></div>
+</code></pre><button class="copy-button">copy</button></div><h3>Run on Windows</h3><div class="code-block"><small>PowerShell - Compile and run the matching checked-in demo</small><pre><code>gcc -std=c11 -Wall -Wextra -I include documentation/project_showcase/tutorials/feature_01_callback_integration.c build/windows-release/libnumerix.a -lm -o build/windows-release/feature_01_callback_integration.exe
+.\build\windows-release\feature_01_callback_integration.exe
+</code></pre><button class="copy-button">copy</button></div></div>
     <div class="tab-content" id="expr-expression">
       <div class="code-block"><small>C · expression string</small><pre><code>#include "numerix.h"
 #include &lt;stdio.h&gt;
@@ -302,7 +292,9 @@ int main(void)
     numerix_expression_destroy(expression);
     return 0;
 }
-</pre><button class="copy-button">copy</button></div></div>
+</code></pre><button class="copy-button">copy</button></div><h3>Run on Windows</h3><div class="code-block"><small>PowerShell - Compile and run the matching checked-in demo</small><pre><code>gcc -std=c11 -Wall -Wextra -I include documentation/project_showcase/tutorials/feature_01_expression_integration.c build/windows-release/libnumerix.a -lm -o build/windows-release/feature_01_expression_integration.exe
+.\build\windows-release\feature_01_expression_integration.exe
+</code></pre><button class="copy-button">copy</button></div></div>
     <div class="tab-content" id="expr-output">
       <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>gcc -std=c11 · libnumerix.a</small></div><pre><span class="prompt">$</span> ./tutorial_integration
 <span class="out">Integral of sin(x) 0→pi: 2.0000000000 (expected 2.0000000000)</span>
@@ -377,7 +369,9 @@ int main(void)
     printf("Algorithm: %s\n", result.algorithm ? result.algorithm : "(none)");
     return 0;
 }
-</pre><button class="copy-button">copy</button></div></div>
+</code></pre><button class="copy-button">copy</button></div><h3>Run on Windows</h3><div class="code-block"><small>PowerShell - Compile and run the matching checked-in demo</small><pre><code>gcc -std=c11 -Wall -Wextra -I include documentation/project_showcase/tutorials/feature_02_callback_root.c build/windows-release/libnumerix.a -lm -o build/windows-release/feature_02_callback_root.exe
+.\build\windows-release\feature_02_callback_root.exe
+</code></pre><button class="copy-button">copy</button></div></div>
     <div class="tab-content" id="cb-output">
       <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>gcc -std=c11 · libnumerix.a</small></div><pre><span class="prompt">$</span> ./tutorial_callback_root
 <span class="out">Newton root: 2.000000000000</span>
@@ -414,17 +408,78 @@ int main(void)
       <div class="tab" data-panel="cmp-expression">Expression: x² − 4 root</div>
     </div>
     <div class="tab-content active" id="cmp-callback">
-      <div class="code-block"><small>C · callback</small><pre><code>status = numerix_root_brent(
-    my_function, NULL, 0.0, 3.0,
-    &options, &result, &error);
-</pre><button class="copy-button">copy</button></div></div>
+      <div class="code-block"><small>C · callback root comparison</small><pre><code>#include "numerix.h"
+#include &lt;stdio.h&gt;
+
+static double quadratic(double x, void *data)
+{
+    (void)data;
+    return x * x - 4.0;
+}
+
+int main(void)
+{
+    numerix_options options;
+    numerix_result result;
+    numerix_error error;
+    numerix_status status;
+
+    numerix_options_init(&amp;options);
+    status = numerix_root_brent(
+        quadratic, NULL, 0.0, 3.0, &amp;options, &amp;result, &amp;error);
+    if (status != NUMERIX_STATUS_SUCCESS) {
+        fprintf(stderr, "callback solve failed: %s\n", error.message);
+        return 1;
+    }
+
+    printf("Callback root: %.12f\n", result.value);
+    return 0;
+}
+</code></pre><button class="copy-button">copy</button></div><h3>Run on Windows</h3><div class="code-block"><small>PowerShell - Compile and run the matching checked-in demo</small><pre><code>gcc -std=c11 -Wall -Wextra -I include documentation/project_showcase/tutorials/feature_03_callback_root.c build/windows-release/libnumerix.a -lm -o build/windows-release/feature_03_callback_root.exe
+.\build\windows-release\feature_03_callback_root.exe
+</code></pre><button class="copy-button">copy</button></div></div>
     <div class="tab-content" id="cmp-expression">
-      <div class="code-block"><small>C · expression string</small><pre><code>numerix_expression_compile("x^2 - 4", &expression, &error);
-numerix_expression_callback_context_init(&context, expression, &error);
-status = numerix_root_brent(
-    numerix_expression_callback, &context, 0.0, 3.0,
-    &options, &result, &error);
-</pre><button class="copy-button">copy</button></div></div>
+      <div class="code-block"><small>C · expression-string root comparison</small><pre><code>#include "numerix.h"
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    numerix_expression *expression = NULL;
+    numerix_expression_callback_context context;
+    numerix_options options;
+    numerix_result result;
+    numerix_error error;
+    numerix_status status;
+
+    status = numerix_expression_compile("x^2 - 4", &amp;expression, &amp;error);
+    if (status != NUMERIX_STATUS_SUCCESS) {
+        fprintf(stderr, "expression compile failed: %s\n", error.message);
+        return 1;
+    }
+    status = numerix_expression_callback_context_init(&amp;context, expression, &amp;error);
+    if (status != NUMERIX_STATUS_SUCCESS) {
+        fprintf(stderr, "context init failed: %s\n", error.message);
+        numerix_expression_destroy(expression);
+        return 1;
+    }
+
+    numerix_options_init(&amp;options);
+    status = numerix_root_brent(
+        numerix_expression_callback, &amp;context, 0.0, 3.0,
+        &amp;options, &amp;result, &amp;error);
+    if (status != NUMERIX_STATUS_SUCCESS) {
+        fprintf(stderr, "expression solve failed: %s\n", error.message);
+        numerix_expression_destroy(expression);
+        return 1;
+    }
+
+    printf("Expression root: %.12f\n", result.value);
+    numerix_expression_destroy(expression);
+    return 0;
+}
+</code></pre><button class="copy-button">copy</button></div><h3>Run on Windows</h3><div class="code-block"><small>PowerShell - Compile and run the matching checked-in demo</small><pre><code>gcc -std=c11 -Wall -Wextra -I include documentation/project_showcase/tutorials/feature_03_expression_root.c build/windows-release/libnumerix.a -lm -o build/windows-release/feature_03_expression_root.exe
+.\build\windows-release\feature_03_expression_root.exe
+</code></pre><button class="copy-button">copy</button></div></div>
     <div class="callout warn"><b>Scope note.</b><span>Not every NUMERIX API accepts expression strings. Only callback-based routines can be driven through the <code>numerix_expression_callback</code> adapter. Linear algebra, multivariable optimization, and vector ODEs do not use the scalar expression adapter.</span></div>
   </section>
 
@@ -525,7 +580,9 @@ int main(void)
     numerix_piecewise_destroy(function);
     return 0;
 }
-</pre><button class="copy-button">copy</button></div></div>
+</code></pre><button class="copy-button">copy</button></div><h3>Run on Windows</h3><div class="code-block"><small>PowerShell - Compile and run the matching checked-in demo</small><pre><code>gcc -std=c11 -Wall -Wextra -I include documentation/project_showcase/tutorials/feature_04_piecewise_integration.c build/windows-release/libnumerix.a -lm -o build/windows-release/feature_04_piecewise_integration.exe
+.\build\windows-release\feature_04_piecewise_integration.exe
+</code></pre><button class="copy-button">copy</button></div></div>
     <div class="tab-content" id="pw-output">
       <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>./numerix_piecewise_demo</small></div><pre><span class="out">Basic evaluations for x^2 on x &lt; 0 and 2*x on x &gt;= 0:</span>
 <span class="out">  f(-2) = 4.000000</span>
@@ -616,7 +673,9 @@ int main(void)
     printf("Suitability: %d\n", (int)recommendation.suitability);
     return 0;
 }
-</pre><button class="copy-button">copy</button></div></div>
+</code></pre><button class="copy-button">copy</button></div><h3>Run on Windows</h3><div class="code-block"><small>PowerShell - Compile and run the matching checked-in demo</small><pre><code>gcc -std=c11 -Wall -Wextra -I include documentation/project_showcase/tutorials/feature_05_recommendation.c build/windows-release/libnumerix.a -lm -o build/windows-release/feature_05_recommendation.exe
+.\build\windows-release\feature_05_recommendation.exe
+</code></pre><button class="copy-button">copy</button></div></div>
     <div class="tab-content" id="rec-output">
       <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>./numerix_intelligence_demo</small></div><pre><span class="out">Recommended: safeguarded_newton</span>
 <span class="out">Reason: A sign-changing bracket and an in-bracket initial estimate are available; the derivative can accelerate progress while the bracket is retained.</span>
@@ -698,7 +757,9 @@ int main(void)
     }
     return 0;
 }
-</pre><button class="copy-button">copy</button></div></div>
+</code></pre><button class="copy-button">copy</button></div><h3>Run on Windows</h3><div class="code-block"><small>PowerShell - Compile and run the matching checked-in demo</small><pre><code>gcc -std=c11 -Wall -Wextra -I include documentation/project_showcase/tutorials/feature_06_auto_fallback.c build/windows-release/libnumerix.a -lm -o build/windows-release/feature_06_auto_fallback.exe
+.\build\windows-release\feature_06_auto_fallback.exe
+</code></pre><button class="copy-button">copy</button></div></div>
     <div class="tab-content" id="auto-output">
       <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>./numerix_intelligence_demo</small></div><pre><span class="out">Fallback used after newton_raphson; final method brent_dekker found 0.206299474198</span>
 </pre></div>
@@ -725,34 +786,17 @@ int main(void)
     </svg>
     <p class="svg_caption">Figure: one algorithm fails and a supported alternative is attempted.</p>
     <div class="callout warn"><b>Limitation.</b><span>Fallback is not universal. It applies to classified failures with supported alternatives. Some failures (allocation failure, singular matrix, unrecoverable divergence) do not trigger fallback. The report records every attempt so the developer can see what was tried.</span></div>
+    <h3>Run the checked-in intelligence demo</h3>
+    <div class="code-block"><small>PowerShell - Compile and run from repository root</small><pre><code>gcc -std=c11 -Wall -Wextra -I include examples/intelligence_demo.c build/windows-release/libnumerix.a -lm -o build/windows-release/feature_07_fallback.exe
+.\build\windows-release\feature_07_fallback.exe
+</code></pre><button class="copy-button">copy</button></div>
     <div class="small-note">API: <span class="api">numerix_root_selection_options</span> (<code>enable_fallback</code>) · <span class="api">numerix_root_selection_report</span> · <span class="api">numerix_algorithm_attempt</span>. Source: <code>src/intelligence/root_execution.c</code>.</div>
-  </section>
-
-  <!-- Feature 8: Root portfolio -->
-  <section id="feature-roots">
-    <div class="section-anchor"></div>
-    <div class="eyebrow">Feature 8 · Verified</div>
-    <h2>Root-solving portfolio</h2>
-    <p>NUMERIX implements six scalar root-finding methods. Bracketed methods keep an interval around the root; open methods converge faster but can diverge.</p>
-    <table class="algo-table">
-      <thead><tr><th>Method</th><th>Principle</th><th>Useful when</th><th>Advantage</th><th>Limitation</th></tr></thead>
-      <tbody>
-        <tr><td><b>Bisection</b></td><td>Repeatedly halves a sign-changing bracket.</td><td>A valid bracket exists; robustness matters.</td><td>Guaranteed convergence on a sign-changing bracket.</td><td>Slow linear convergence.</td></tr>
-        <tr><td><b>Regula Falsi</b></td><td>Secant-like interpolation inside a bracket.</td><td>Bracket available; faster than bisection.</td><td>Usually faster than bisection while keeping a bracket.</td><td>Can stagnate on asymmetric functions.</td></tr>
-        <tr><td><b>Secant</b></td><td>Uses two points, no derivative.</td><td>No derivative; two starting points.</td><td>Superlinear convergence.</td><td>Open method; can diverge; no bracket.</td></tr>
-        <tr><td><b>Newton</b></td><td>Uses f and f′; tangent iteration.</td><td>Derivative available; good initial guess.</td><td>Fast quadratic convergence near root.</td><td>Needs derivative; can diverge on poor start.</td></tr>
-        <tr><td><b>Safeguarded Newton</b></td><td>Newton steps kept inside a bracket.</td><td>Derivative + bracket; wants speed with safety.</td><td>Newton speed with bracket protection.</td><td>Derivative quality not proven.</td></tr>
-        <tr><td><b>Brent</b></td><td>Bisection, secant, inverse quadratic interpolation combined.</td><td>General-purpose robust root solving.</td><td>Robust and fast; no derivative needed.</td><td>More complex implementation.</td></tr>
-      </tbody>
-    </table>
-    <div class="callout"><b>Matching implementation.</b><span>These are the methods declared in <code>include/numerix.h</code>: <code>numerix_root_bisection</code>, <code>numerix_root_regula_falsi</code>, <code>numerix_root_secant</code>, <code>numerix_root_newton</code>, <code>numerix_root_safeguarded_newton</code>, <code>numerix_root_brent</code>.</span></div>
-    <div class="small-note">Source: <code>src/algorithms/root_finding/root_finding.c</code>. Portfolio: <span class="api">numerix_root_solve_portfolio</span>.</div>
   </section>
 
   <!-- Feature 9: Multiple root discovery -->
   <section id="feature-discovery">
     <div class="section-anchor"></div>
-    <div class="eyebrow">Feature 9 · Verified</div>
+    <div class="eyebrow">Feature 8 · Verified</div>
     <h2>Multiple-root discovery</h2>
     <p><code>numerix_root_find_all</code> searches a bounded interval for multiple roots. It subdivides the interval, detects sign changes, checks tangential-root candidates, checks endpoints, refines candidates, verifies residuals, merges nearby roots, estimates multiplicity heuristically, and reports unresolved regions.</p>
     <svg class="svg-diagram" viewBox="0 0 620 240" role="img" aria-label="Function curve crossing the x-axis multiple times, including a tangential touch, with unresolved gap regions marked.">
@@ -822,7 +866,9 @@ int main(void)
     numerix_root_search_report_destroy(&report);
     return 0;
 }
-</pre><button class="copy-button">copy</button></div></div>
+</code></pre><button class="copy-button">copy</button></div><h3>Run on Windows</h3><div class="code-block"><small>PowerShell - Compile and run the matching checked-in demo</small><pre><code>gcc -std=c11 -Wall -Wextra -I include documentation/project_showcase/tutorials/feature_08_root_discovery.c build/windows-release/libnumerix.a -lm -o build/windows-release/feature_08_root_discovery.exe
+.\build\windows-release\feature_08_root_discovery.exe
+</code></pre><button class="copy-button">copy</button></div></div>
     <div class="tab-content" id="disco-output">
       <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>./numerix_root_discovery_demo</small></div><pre><span class="out">Three sign-changing roots: success, 3 roots, 349 evaluations, 2 subdivisions</span>
 <span class="out">  x = 1, |f(x)| = 3.33e-16, estimated multiplicity 1</span>
@@ -837,44 +883,10 @@ int main(void)
     <div class="small-note">API: <span class="api">numerix_root_find_all</span> · <span class="api">numerix_root_discovery_options</span> · <span class="api">numerix_root_search_report</span> · <span class="api">numerix_root_search_report_destroy</span>. Source: <code>src/root_discovery/root_discovery.c</code>.</div>
   </section>
 
-  <!-- Feature 10: Execution lifecycle -->
-  <section id="feature-execution">
-    <div class="section-anchor"></div>
-    <div class="eyebrow">Feature 10 · Verified</div>
-    <h2>Execution lifecycle and monitoring</h2>
-    <p>Managed execution wraps a numerical run in an object that exposes state, progress, iteration/evaluation counts, timing, events, step callbacks, and a final summary.</p>
-    <p>Execution states: <code>CREATED → READY → RUNNING → (PAUSED → RESUMED) → COMPLETED / FAILED / CANCELLED / LIMIT_REACHED</code>.</p>
-    <svg class="svg-diagram" viewBox="0 0 620 160" role="img" aria-label="Execution state diagram with CREATED, READY, RUNNING, PAUSED, COMPLETED, FAILED, CANCELLED, LIMIT_REACHED.">
-      <rect x="30" y="50" width="100" height="40" rx="5" ry="5" class="flow-box process"/><text class="flow-text" x="80" y="72" font-weight="700">CREATED</text>
-      <line class="flow-arrow process" x1="130" y1="70" x2="160" y2="70"/>
-      <rect x="160" y="50" width="90" height="40" rx="5" ry="5" class="flow-box process"/><text class="flow-text" x="205" y="72" font-weight="700">READY</text>
-      <line class="flow-arrow process" x1="250" y1="70" x2="280" y2="70"/>
-      <rect x="280" y="50" width="100" height="40" rx="5" ry="5" class="flow-box process"/><text class="flow-text" x="330" y="72" font-weight="700">RUNNING</text>
-      <line class="flow-arrow process" x1="380" y1="70" x2="420" y2="70"/>
-      <rect x="420" y="50" width="90" height="40" rx="5" ry="5" class="flow-box output"/><text class="flow-text" x="465" y="72" font-weight="700">COMPLETED</text>
-      <line class="flow-arrow error" x1="330" y1="90" x2="330" y2="110"/>
-      <line class="flow-arrow error" x1="330" y1="110" x2="380" y2="110"/>
-      <rect x="380" y="110" width="90" height="40" rx="5" ry="5" class="flow-box error"/><text class="flow-text" x="425" y="132" font-weight="700">FAILED</text>
-    </svg>
-    <p class="svg_caption">Figure: simplified execution state lifecycle (pause/resume applies at Bisection step boundaries only).</p>
-    <h3>Supported monitoring</h3>
-    <ul>
-      <li>State query (<code>numerix_managed_execution_get_progress</code>).</li>
-      <li>Iteration and function-evaluation counters.</li>
-      <li>Elapsed time.</li>
-      <li>Approximation, residual, estimated error, interval bounds when available.</li>
-      <li>Events (started, paused, resumed, cancelled, limit reached, completed, failed) via callback.</li>
-      <li>Step callbacks with per-step data (Bisection).</li>
-      <li>Final summary via <code>numerix_managed_execution_get_summary</code>.</li>
-    </ul>
-    <div class="callout warn"><b>Scope note.</b><span>Pause/resume is supported at Bisection step boundaries only. It is not a universal feature across all methods. Cancellation is cooperative and observed at the next managed callback or safe point; it is not hard real-time interruption.</span></div>
-    <div class="small-note">API: <span class="api">numerix_managed_execution_create</span> · <span class="api">numerix_managed_execution_run</span> · <span class="api">numerix_managed_execution_resume</span> · <span class="api">numerix_managed_execution_request_cancel</span> · <span class="api">numerix_managed_execution_request_pause</span> · <span class="api">numerix_managed_execution_get_progress</span> · <span class="api">numerix_managed_execution_get_summary</span> · <span class="api">numerix_managed_execution_destroy</span>. Source: <code>src/execution/managed_execution.c</code>.</div>
-  </section>
-
   <!-- Feature 11: Steps -->
   <section id="feature-steps">
     <div class="section-anchor"></div>
-    <div class="eyebrow">Feature 11 · Verified</div>
+    <div class="eyebrow">Feature 9 · Verified</div>
     <h2>Step-by-step numerical execution</h2>
     <p>Supported algorithms can expose intermediate execution steps through a step callback. For Bisection, each step reports the interval, midpoint, residual, iteration, and evaluation counts.</p>
     <svg class="svg-diagram" viewBox="0 0 620 220" role="img" aria-label="Bisection step flow: initial interval → midpoint → evaluate → update interval → repeat → converged.">
@@ -961,7 +973,9 @@ int main(void)
     numerix_managed_execution_destroy(execution);
     return 0;
 }
-</pre><button class="copy-button">copy</button></div></div>
+</code></pre><button class="copy-button">copy</button></div><h3>Run on Windows</h3><div class="code-block"><small>PowerShell - Compile and run the matching checked-in demo</small><pre><code>gcc -std=c11 -Wall -Wextra -I include documentation/project_showcase/tutorials/feature_09_step_execution.c build/windows-release/libnumerix.a -lm -o build/windows-release/feature_09_step_execution.exe
+.\build\windows-release\feature_09_step_execution.exe
+</code></pre><button class="copy-button">copy</button></div></div>
     <div class="tab-content" id="steps-output">
       <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>./numerix_managed_execution_demo</small></div><pre><span class="out">step 1: interval=[1.000000, 2.000000], midpoint=1.000000, f=-1.000e+00</span>
 <span class="out">step 2: interval=[1.000000, 1.500000], midpoint=1.500000, f=2.500e-01</span>
@@ -974,21 +988,10 @@ int main(void)
     <div class="small-note">API: <span class="api">numerix_execution_step_callback</span> · <span class="api">numerix_execution_step</span> · <span class="api">numerix_managed_execution_options</span>. Source: <code>src/execution/managed_execution.c</code>.</div>
   </section>
 
-  <!-- Feature 12: Limits & cancellation -->
-  <section id="feature-limits">
-    <div class="section-anchor"></div>
-    <div class="eyebrow">Feature 12 · Verified</div>
-    <h2>Resource limits and cancellation</h2>
-    <p><code>numerix_options</code> carries absolute/relative tolerance, maximum iterations, maximum function evaluations, and maximum execution time (0 disables). Algorithms respect iteration and evaluation limits; time limits are enforced cooperatively where supported.</p>
-    <p>Cancellation is requested with <code>numerix_managed_execution_request_cancel</code> (thread-safe) and observed at the next managed callback or safe point. Partial results are preserved where supported; the summary reports whether cancellation or a limit was reached.</p>
-    <div class="callout warn"><b>Honesty note.</b><span>Cancellation is cooperative, not hard real-time interruption. Time limits are best-effort. The root-discovery demo demonstrates cancellation via its progress callback returning <code>NUMERIX_STATUS_CANCELLED</code>.</span></div>
-    <div class="small-note">API: <span class="api">numerix_options</span> · <span class="api">numerix_managed_execution_request_cancel</span> · <span class="api">numerix_execution_summary</span> (<code>status</code>, <code>elapsed_seconds</code>). Source: <code>src/execution/managed_execution.c</code>, <code>src/root_discovery/root_discovery.c</code>.</div>
-  </section>
-
   <!-- Feature 13: Diagnostics -->
   <section id="feature-diagnostics">
     <div class="section-anchor"></div>
-    <div class="eyebrow">Feature 13 · Verified</div>
+    <div class="eyebrow">Feature 10 · Verified</div>
     <h2>Numerical diagnostics</h2>
     <p>Diagnostics are separate from the algorithm itself. After an execution, <code>numerix_diagnostics_analyze</code> produces a report with residual, error estimate, conditioning, sensitivity, stability, floating-point, convergence, resource-limit, and execution diagnostics, plus a reliability classification.</p>
     <h3>Verified diagnostics</h3>
@@ -1003,101 +1006,17 @@ int main(void)
       <li>Structured diagnostic records (identifier, severity, category, description, metric, threshold, cause, consequence, action).</li>
     </ul>
     <div class="callout warn"><b>Limitation.</b><span>Only diagnostics supported by the request and execution outputs are set. Estimates are estimates, not exact proofs. Condition-number estimates are heuristic.</span></div>
+    <h3>Run the checked-in diagnostics tutorial</h3>
+    <div class="code-block"><small>PowerShell - Compile and run from repository root</small><pre><code>gcc -std=c11 -Wall -Wextra -I include documentation/project_showcase/tutorials/tutorial_08_diagnostics.c build/windows-release/libnumerix.a -lm -o build/windows-release/feature_10_diagnostics.exe
+.\build\windows-release\feature_10_diagnostics.exe
+</code></pre><button class="copy-button">copy</button></div>
     <div class="small-note">API: <span class="api">numerix_diagnostics_analyze</span> · <span class="api">numerix_diagnostics_report</span> · <span class="api">numerix_diagnostics_report_destroy</span> · <span class="api">numerix_diagnostics_options</span>. Source: <code>src/diagnostics/diagnostics.c</code>, <code>src/diagnostics/diagnostic_analysis.c</code>.</div>
-  </section>
-
-  <!-- Feature 14: Forward/backward error -->
-  <section id="feature-errors">
-    <div class="section-anchor"></div>
-    <div class="eyebrow">Feature 14 · Verified</div>
-    <h2>Forward error, backward error, and conditioning</h2>
-    <p><b>Forward error:</b> how far the computed answer is from the correct/reference answer. <b>Backward error:</b> how much the original input must change for the computed answer to be exact. <b>Conditioning:</b> how sensitive the problem is to small input changes.</p>
-    <p>Conditioning is a property of the mathematical problem; stability is a property of the algorithm. A well-conditioned problem solved by an unstable algorithm can still be inaccurate; an ill-conditioned problem can have large forward error despite a tiny residual.</p>
-    <div class="tabs">
-      <div class="tab active" data-panel="err-code">C: forward error + root condition</div>
-    </div>
-    <div class="tab-content active" id="err-code">
-      <div class="code-block"><small>C · forward error and root conditioning</small><pre><code>#include "numerix.h"
-#include &lt;stdio.h&gt;
-
-int main(void)
-{
-    numerix_forward_error ferr;
-    numerix_root_condition_report cond;
-    numerix_error error;
-    numerix_status status;
-
-    status = numerix_diagnostics_forward_error_scalar(1.41421356237, 1.4142135623730951,
-                                                      &ferr, &error);
-    if (status != NUMERIX_STATUS_SUCCESS) {
-        fprintf(stderr, "forward error failed: %s\n", error.message);
-        return 1;
-    }
-    printf("Forward absolute error: %.3e\n", ferr.absolute_error);
-    if (ferr.has_relative_error)
-        printf("Forward relative error: %.3e\n", ferr.relative_error);
-
-    status = numerix_diagnostics_root_condition(
-        NULL, NULL, NULL, 1.41421356237, 1e-6, NULL,
-        &cond, &error);
-    if (status != NUMERIX_STATUS_SUCCESS) {
-        fprintf(stderr, "root condition failed: %s\n", error.message);
-        return 1;
-    }
-    printf("Condition available: %d\n", cond.condition_available);
-    return 0;
-}
-</pre><button class="copy-button">copy</button></div></div>
-    <div class="callout warn"><b>Limitation.</b><span>Condition estimates are estimates, not proofs. Forward error requires a reference value, which may not be available in practice.</span></div>
-    <div class="small-note">API: <span class="api">numerix_diagnostics_forward_error_scalar</span> · <span class="api">numerix_forward_error</span> · <span class="api">numerix_diagnostics_root_condition</span> · <span class="api">numerix_root_condition_report</span>. Source: <code>src/diagnostics/diagnostic_analysis.c</code>.</div>
-  </section>
-
-  <!-- Feature 15: Sensitivity -->
-  <section id="feature-sensitivity">
-    <div class="section-anchor"></div>
-    <div class="eyebrow">Feature 15 · Verified</div>
-    <h2>Sensitivity and uncertainty propagation</h2>
-    <p>NUMERIX provides scalar sensitivity (derivative-based, via Richardson finite differences) and multivariable sensitivity for scalar objectives, plus independent-input uncertainty propagation using local linearization.</p>
-    <p><b>Assumption:</b> independent inputs; correlations are not automatically supported. This is scalar-objective sensitivity, not a vector-output Jacobian.</p>
-    <div class="tabs">
-      <div class="tab active" data-panel="sens-code">C: scalar sensitivity</div>
-    </div>
-    <div class="tab-content active" id="sens-code">
-      <div class="code-block"><small>C · scalar sensitivity</small><pre><code>#include "numerix.h"
-#include &lt;stdio.h&gt;
-
-static double obj(double x, void *d) { (void)d; return x * x; }
-
-int main(void)
-{
-    numerix_sensitivity_report report;
-    numerix_options options;
-    numerix_error error;
-    numerix_status status;
-
-    numerix_options_init(&options);
-    status = numerix_diagnostics_scalar_sensitivity(
-        obj, NULL, 2.0, 1e-4, &options, &report, &error);
-    if (status != NUMERIX_STATUS_SUCCESS) {
-        fprintf(stderr, "sensitivity failed: %s\n", error.message);
-        return 1;
-    }
-    printf("Point: %.6f, derivative: %.6f\n", report.evaluation_point, report.derivative);
-    printf("Estimated uncertainty: %.6f\n", report.estimated_uncertainty);
-    printf("Relative sensitivity: %s %.6f\n",
-           report.has_relative_sensitivity ? "yes" : "no",
-           report.relative_sensitivity);
-    return 0;
-}
-</pre><button class="copy-button">copy</button></div></div>
-    <div class="callout warn"><b>Limitation.</b><span>Independent-input uncertainty assumptions apply; correlations are not automatically supported. Vector-output Jacobian functionality is not presented as implemented.</span></div>
-    <div class="small-note">API: <span class="api">numerix_diagnostics_scalar_sensitivity</span> · <span class="api">numerix_diagnostics_multivariable_sensitivity</span> · <span class="api">numerix_diagnostics_propagate_independent_uncertainty</span>. Source: <code>src/diagnostics/diagnostic_analysis.c</code>.</div>
   </section>
 
   <!-- Feature 16: Reliability -->
   <section id="feature-reliability">
     <div class="section-anchor"></div>
-    <div class="eyebrow">Feature 16 · Verified</div>
+    <div class="eyebrow">Feature 11 · Verified</div>
     <h2>Numerical reliability and edge-case handling</h2>
     <p>NUMERIX handles invalid inputs, NaN/infinity, domain errors, division by zero, overflow checks, allocation failures, matrix pivoting/singularity, stagnation, convergence limits, invalid finite-difference stencils, ODE time advancement, and partial-result preservation where supported.</p>
     <h3>Status codes</h3>
@@ -1130,7 +1049,9 @@ int main(void)
     }
     return 0;
 }
-</pre><button class="copy-button">copy</button></div></div>
+</code></pre><button class="copy-button">copy</button></div><h3>Run on Windows</h3><div class="code-block"><small>PowerShell - Compile and run the matching checked-in demo</small><pre><code>gcc -std=c11 -Wall -Wextra -I include documentation/project_showcase/tutorials/feature_11_invalid_input.c build/windows-release/libnumerix.a -lm -o build/windows-release/feature_11_invalid_input.exe
+.\build\windows-release\feature_11_invalid_input.exe
+</code></pre><button class="copy-button">copy</button></div></div>
     <div class="tab-content" id="rel-output">
       <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>(invalid bracket rejected)</small></div><pre><span class="out">Correctly rejected: INVALID_ARGUMENT (lower bound must be less than upper bound)</span>
 </pre></div>
@@ -1142,7 +1063,7 @@ int main(void)
   <!-- Feature 17: Memory -->
   <section id="feature-memory">
     <div class="section-anchor"></div>
-    <div class="eyebrow">Feature 17 · Verified</div>
+    <div class="eyebrow">Feature 12 · Verified</div>
     <h2>Memory management and safe resource ownership</h2>
     <p>NUMERIX uses explicit ownership: APIs that allocate return objects the caller owns and must destroy. Callbacks and user_data are borrowed. Partial objects are cleaned up on failure.</p>
     <svg class="svg-diagram" viewBox="0 0 620 180" role="img" aria-label="Ownership diagram: caller creates object, NUMERIX owns internals, caller destroys.">
@@ -1157,13 +1078,27 @@ int main(void)
       <div class="tab active" data-panel="mem-code">C: create &amp; destroy</div>
     </div>
     <div class="tab-content active" id="mem-code">
-      <div class="code-block"><small>C · vector create/destroy ownership</small><pre><code>numerix_vector *v = NULL;
-numerix_error error;
-numerix_status status = numerix_vector_create(3, &v, &error);
-if (status != NUMERIX_STATUS_SUCCESS) { /* handle */ }
-/* use v ... */
-numerix_vector_destroy(v);
-</pre><button class="copy-button">copy</button></div></div>
+      <div class="code-block"><small>C · vector create/destroy ownership</small><pre><code>#include "numerix.h"
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    numerix_vector *vector = NULL;
+    numerix_error error;
+    numerix_status status = numerix_vector_create(3, &amp;vector, &amp;error);
+    if (status != NUMERIX_STATUS_SUCCESS) {
+        fprintf(stderr, "vector creation failed: %s\n", error.message);
+        return 1;
+    }
+
+    puts("Created a 3-element NUMERIX vector.");
+    numerix_vector_destroy(vector);
+    puts("Destroyed the vector.");
+    return 0;
+}
+</code></pre><button class="copy-button">copy</button></div><h3>Run on Windows</h3><div class="code-block"><small>PowerShell - Compile and run the matching checked-in demo</small><pre><code>gcc -std=c11 -Wall -Wextra -I include documentation/project_showcase/tutorials/feature_12_memory_ownership.c build/windows-release/libnumerix.a -lm -o build/windows-release/feature_12_memory_ownership.exe
+.\build\windows-release\feature_12_memory_ownership.exe
+</code></pre><button class="copy-button">copy</button></div></div>
     <div class="callout warn"><b>Limitation.</b><span>No custom allocator, no shared library, no stable ABI. Objects must be destroyed with the matching NUMERIX routine; mixing allocators is unsafe.</span></div>
     <div class="small-note">API: <span class="api">numerix_vector_create/destroy</span> · <span class="api">numerix_matrix_create/destroy</span> · <span class="api">numerix_expression_destroy</span> · <span class="api">numerix_piecewise_destroy</span> · <span class="api">numerix_ode_solution_destroy</span> · <span class="api">numerix_execution_output_destroy</span> · <span class="api">numerix_allocate</span> · <span class="api">numerix_deallocate</span>. Source: <code>include/numerix.h</code>, <code>src/core/numerix_core.c</code>.</div>
   </section>
@@ -1171,7 +1106,7 @@ numerix_vector_destroy(v);
   <!-- Feature 18: Portability -->
   <section id="feature-portability">
     <div class="section-anchor"></div>
-    <div class="eyebrow">Feature 18 · Verified</div>
+    <div class="eyebrow">Feature 13 · Verified</div>
     <h2>Portability, building, and installation</h2>
     <table class="algo-table">
       <thead><tr><th>Item</th><th>Status</th><th>Notes</th></tr></thead>
@@ -1189,38 +1124,10 @@ numerix_vector_destroy(v);
     <div class="small-note">Source: <code>CMakeLists.txt</code>, <code>Makefile</code>, <code>documentation/user_guide/installation.md</code>, <code>documentation/user_guide/compatibility.md</code>.</div>
   </section>
 
-  <!-- Feature 19: Testing -->
-  <section id="feature-testing">
-    <div class="section-anchor"></div>
-    <div class="eyebrow">Feature 19 · Verified</div>
-    <h2>Testing and verification</h2>
-    <p>Results below are from the cross-platform build report dated 2026-11-12, host GCC 8.5.0 / Clang 21.1.8 / CMake 4.4.4.</p>
-    <table class="test-table">
-      <thead><tr><th>Configuration</th><th>CTest</th><th>Installed C/C++ consumers</th><th>Result</th></tr></thead>
-      <tbody>
-        <tr><td>GCC 8.5 Release</td><td>35/35</td><td>2/2 passed</td><td class="pass">PASS</td></tr>
-        <tr><td>GCC 8.5 Debug</td><td>35/35</td><td>2/2 passed</td><td class="pass">PASS</td></tr>
-        <tr><td>Clang 21.1 Release</td><td>35/35</td><td>2/2 passed</td><td class="pass">PASS</td></tr>
-        <tr><td>Clang 21.1 Debug</td><td>35/35</td><td>2/2 passed</td><td class="pass">PASS</td></tr>
-        <tr><td>Clang ASan + UBSan</td><td>35/35</td><td>Not run in sanitizer config</td><td class="pass">PASS</td></tr>
-        <tr><td>Windows MinGW / MSVC</td><td>Not run here</td><td>Remote rerun pending</td><td class="unverified">UNVERIFIED</td></tr>
-      </tbody>
-    </table>
-    <ul>
-      <li>Unit tests, per-module algorithm tests, boundary/invalid/empty/large input tests.</li>
-      <li>Allocation-failure tests (fault injection at selected positions).</li>
-      <li>Memory checking: Valgrind on the core unit test; Clang ASan/UBSan/leak.</li>
-      <li>Static analysis: Clang analyzer; Cppcheck.</li>
-      <li>CTest names: <code>numerix_unit</code>, <code>numerix_integration</code>, <code>numerix_root_finding</code>, <code>numerix_linear_algebra</code>, <code>numerix_differentiation</code>, <code>numerix_interpolation</code>, <code>numerix_phase1_integration</code>, <code>numerix_optimization</code>, <code>numerix_ode</code>, <code>numerix_expression_engine</code>, <code>numerix_audit_regressions</code>, <code>numerix_piecewise</code>, <code>numerix_intelligence</code>, <code>numerix_execution</code>, <code>numerix_diagnostics</code>, <code>numerix_root_discovery</code>, <code>numerix_phase8_integration</code>, plus CLI and example tests.</li>
-    </ul>
-    <div class="callout warn"><b>Honesty note.</b><span>Historical and current counts are not combined. 35 is the current default CTest count; 36 includes the optional benchmark-raw-verification test. Tests are evidence, not proofs.</span></div>
-    <div class="small-note">Source: <code>documentation/development/cross_platform_build_report.md</code>, <code>CMakeLists.txt</code> (CTest registrations).</div>
-  </section>
-
   <!-- Feature 20: Benchmarking context -->
   <section id="feature-benchmarking">
     <div class="section-anchor"></div>
-    <div class="eyebrow">Feature 20 · Partial</div>
+    <div class="eyebrow">Feature 14 · Partial</div>
     <h2>Benchmarking and comparative evaluation</h2>
     <p>NUMERIX has undergone comparative evaluation against established numerical libraries. This section is concise and intentionally does not copy the old benchmark dashboard or its large graph collections.</p>
     <h3>Scope</h3>
@@ -1275,18 +1182,48 @@ numerix_vector_destroy(v);
     <div class="section-anchor"></div>
     <div class="eyebrow">7 · C programming guide</div>
     <h2>Practical C programming tutorial</h2>
-    <p class="intro">Complete, standalone C programs using the real public header (<code>numerix.h</code>). Every example compiles and runs against <code>libnumerix.a</code>. Copy a source file, run the PowerShell commands below it, and see the expected output.</p>
+    <p class="intro">Eight beginner-friendly tutorials that teach NUMERIX through small mathematical problems. Each tutorial shows a complete C program you can compile and run, explains the code line by line, and includes an exercise to try on your own. No prior numerical-analysis experience is needed—just basic C programming.</p>
 
-    <h3>Tutorial 1 — Include and initialize NUMERIX</h3>
-    <p>Demonstrates including the single public header, initializing the library, and running a real API operation (Brent root solve on <i>x</i>²−4).</p>
-    <div class="code-block"><small>C · Complete source</small><pre><code>#include &lt;numerix.h&gt;
+    <div class="callout"><b>Build NUMERIX first.</b><span>Before compiling any tutorial, build the NUMERIX static library once. The commands below assume you are in the repository root and use MinGW-w64 GCC on Windows PowerShell. The library is produced at <code>build/windows-release/libnumerix.a</code>.</span></div>
+    <div class="code-block"><small>PowerShell · Build NUMERIX (once)</small><pre><code>cmake -S . -B build/windows-release -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc
+cmake --build build/windows-release --parallel
+</pre><button class="copy-button">copy</button></div></div>
+
+    <div class="tutorial-grid">
+      <div class="tutorial-card"><div class="tut-num">01</div><h3>Your first NUMERIX program</h3><p>Include the header, initialize the library, solve a simple equation.</p><a href="#tutorial-01">Start tutorial →</a></div>
+      <div class="tutorial-card"><div class="tut-num">02</div><h3>Find the square root of a number</h3><p>Solve x² = 4 using root finding.</p><a href="#tutorial-02">Start tutorial →</a></div>
+      <div class="tutorial-card"><div class="tut-num">03</div><h3>Calculate the area under a curve</h3><p>Integrate f(x) = x from 0 to 2.</p><a href="#tutorial-03">Start tutorial →</a></div>
+      <div class="tutorial-card"><div class="tut-num">04</div><h3>Find the slope of a curve</h3><p>Differentiate f(x) = x² at x = 3.</p><a href="#tutorial-04">Start tutorial →</a></div>
+      <div class="tutorial-card"><div class="tut-num">05</div><h3>Estimate a missing value</h3><p>Use linear interpolation to estimate between two points.</p><a href="#tutorial-05">Start tutorial →</a></div>
+      <div class="tutorial-card"><div class="tut-num">06</div><h3>Solve two equations at once</h3><p>Use linear algebra to solve a 2×2 system.</p><a href="#tutorial-06">Start tutorial →</a></div>
+      <div class="tutorial-card"><div class="tut-num">07</div><h3>Find the minimum of a function</h3><p>Minimize f(x) = (x − 3)² using golden-section search.</p><a href="#tutorial-07">Start tutorial →</a></div>
+      <div class="tutorial-card"><div class="tut-num">08</div><h3>Simulate a changing system</h3><p>Solve y′ = y with y(0) = 1 using the RK4 method.</p><a href="#tutorial-08">Start tutorial →</a></div>
+    </div>
+
+    <!-- Tutorial 1 -->
+    <section id="tutorial-01">
+      <div class="section-anchor"></div>
+      <div class="eyebrow">Tutorial 1 · Your first NUMERIX program</div>
+      <h2>Your first NUMERIX program</h2>
+
+      <h3>1. What are we trying to solve?</h3>
+      <p>Before using any numerical method, you need to know how to include NUMERIX in a C program, initialize it, and run a simple operation. This tutorial shows the smallest possible working program.</p>
+
+      <h3>2. Understand the concept</h3>
+      <p>NUMERIX is a C library. To use it, you include the single public header <code>numerix.h</code>, optionally initialize the library with <code>numerix_initialize</code>, and call numerical functions like <code>numerix_root_brent</code> to solve mathematical problems.</p>
+
+      <h3>3. Example problem</h3>
+      <p>Solve <i>f</i>(<i>x</i>) = <i>x</i>² − 4 = 0 on the interval [0, 3]. The answer is <i>x</i> = 2.</p>
+
+      <h3>4. Solution using NUMERIX</h3>
+      <div class="code-block"><small>C - Tutorial 1 example</small><pre><code>#include "numerix.h"
 
 #include &lt;math.h&gt;
 #include &lt;stdio.h&gt;
 
-static double f(double x, void *ud)
+static double f(double x, void *user_data)
 {
-    (void)ud;
+    (void)user_data;
     return x * x - 4.0;
 }
 
@@ -1295,60 +1232,85 @@ int main(void)
     numerix_error error;
     numerix_status status;
 
-    printf("NUMERIX version: %s
-", NUMERIX_VERSION_STRING);
+    printf("NUMERIX version: %s\n", NUMERIX_VERSION_STRING);
 
     status = numerix_initialize(&amp;error);
     if (status != NUMERIX_STATUS_SUCCESS)
     {
-        fprintf(stderr, "numerix_initialize failed: %s
-", error.message);
+        fprintf(stderr, "numerix_initialize failed: %s\n", error.message);
         return 1;
     }
     puts("numerix_initialize: success");
 
     numerix_options options;
     numerix_result result;
-    numerix_error err;
-    double root;
 
     numerix_options_init(&amp;options);
-    status = numerix_root_brent(f, NULL, 0.0, 3.0, &amp;options, &amp;result, &amp;err);
+
+    status = numerix_root_brent(f, NULL, 0.0, 3.0, &amp;options, &amp;result, &amp;error);
     if (status != NUMERIX_STATUS_SUCCESS)
     {
-        fprintf(stderr, "root solve failed: %s
-", err.message);
+        fprintf(stderr, "root solve failed: %s\n", error.message);
         return 1;
     }
-    root = result.value;
-    printf("Brent root of x^2 - 4 on [0, 3]: %.10f (expected 2.0000000000)
-", root);
+
+    printf("Root of x^2 - 4 on [0, 3]: %.10f\n", result.value);
+    printf("Expected:                    2.0000000000\n");
+    printf("Iterations: %zu\n", result.iterations);
 
     return 0;
 }
-</code><button class="copy-button">copy</button></div></div>
-    <div class="code-block"><small>PowerShell · Compile and run</small><pre><code># Build NUMERIX first (MinGW-w64 GCC)
-gcc --version
-cmake --version
-cmake -S . -B build-windows -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
-cmake --build build-windows --parallel
+</code></pre><button class="copy-button">copy</button></div></div>
 
-# Compile tutorial 1
-gcc -std=c11 -I .\include .\tutorials\tutorial_01_include.c `
-    .\libnumerix.a -lm -o .\tutorial_01_include.exe
+      <h3>5. Understand the code</h3>
+      <ul>
+        <li><code>#include "numerix.h"</code> — Includes the single public header that declares all NUMERIX types and functions.</li>
+        <li><code>static double f(...)</code> — Defines the mathematical function <i>f</i>(<i>x</i>) = <i>x</i>² − 4 as a C callback. The <code>void *user_data</code> parameter lets you pass extra data (not needed here, so it is ignored).</li>
+        <li><code>numerix_initialize</code> — Prepares the library for use. Optional but recommended.</li>
+        <li><code>numerix_options_init</code> — Sets sensible default tolerances and limits.</li>
+        <li><code>numerix_root_brent</code> — Finds a root using Brent's method. Pass the function, interval [0, 3], options, and pointers to receive the result and any error.</li>
+        <li>Always check the return status. If it is not <code>NUMERIX_STATUS_SUCCESS</code>, print <code>error.message</code> and stop.</li>
+      </ul>
 
-# Run
-.\tutorial_01_include.exe
-</code><button class="copy-button">copy</button></div></div>
-    <div class="terminal"><div><span>● ● ●</span><b>EXPECTED OUTPUT</b><small>Linux verification · libnumerix.a 0.2.0-rc1</small></div><pre><span class="out">NUMERIX version: 0.2.0-rc1</span>
+      <h3>6. Run on Windows</h3>
+      <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include documentation/project_showcase/tutorials/tutorial_01_include.c build/windows-release/libnumerix.a -lm -o build/windows-release/tutorial_01_first_program.exe
+.\build\windows-release\tutorial_01_first_program.exe
+</pre><button class="copy-button">copy</button></div></div>
+
+      <h3>7. Expected output</h3>
+      <div class="terminal"><div><span>● ● ●</span><b>EXPECTED OUTPUT</b><small>Linux verification · libnumerix.a 0.2.0-rc1</small></div><pre><span class="out">NUMERIX version: 0.2.0-rc1</span>
 <span class="out">numerix_initialize: success</span>
-<span class="out">Brent root of x^2 - 4 on [0, 3]: 1.9999999998 (expected 2.0000000000)</span>
+<span class="out">Root of x^2 - 4 on [0, 3]: 1.9999999998</span>
+<span class="out">Expected:                    2.0000000000</span>
+<span class="out">Iterations: 29</span>
 </pre></div>
-    <p><code>numerix.h</code> is the single public header. It declares all statuses, types, options, results, and functions. The header uses <code>extern "C"</code> so C++ clients can include it directly. <code>numerix_initialize</code> is optional but recommended; the example also runs a real Brent root solve to confirm the library works.</p>
 
-    <h3>Tutorial 2 — Root finding with a C callback</h3>
-    <p>Solves <i>f</i>(<i>x</i>) = <i>x</i>²−4 = 0 on [0, 3] using Brent's method with a fully defined C callback.</p>
-    <div class="code-block"><small>C · Complete source</small><pre><code>#include &lt;numerix.h&gt;
+      <h3>8. Try it yourself</h3>
+      <p>Change the interval to [1, 2] and solve <i>f</i>(<i>x</i>) = <i>x</i>² − 2 = 0. What root do you find?</p>
+
+      <details class="exercise-solution">
+        <summary>Solution to the exercise</summary>
+        <p>Change <code>return x * x - 4.0;</code> to <code>return x * x - 2.0;</code> and the interval to <code>1.0, 2.0</code>. The root of <i>x</i>² − 2 = 0 on [1, 2] is approximately <i>x</i> ≈ 1.41421356 (the square root of 2).</p>
+      </details>
+    </section>
+
+    <!-- Tutorial 2 -->
+    <section id="tutorial-02">
+      <div class="section-anchor"></div>
+      <div class="eyebrow">Tutorial 2 · Find the square root of a number</div>
+      <h2>Find the square root of a number</h2>
+
+      <h3>1. What are we trying to solve?</h3>
+      <p>Find a number <i>x</i> such that <i>x</i>² = 4. In other words, find the square root of 4. The answer is <i>x</i> = 2.</p>
+
+      <h3>2. Understand the concept</h3>
+      <p>Root finding is the process of finding where a function equals zero. We rewrite <i>x</i>² = 4 as <i>f</i>(<i>x</i>) = <i>x</i>² − 4 = 0, then ask NUMERIX to find an <i>x</i> where <i>f</i>(<i>x</i>) = 0. NUMERIX offers several root-finding methods; this tutorial uses Brent's method, which is reliable and fast.</p>
+
+      <h3>3. Example problem</h3>
+      <p>Function: <i>f</i>(<i>x</i>) = <i>x</i>² − 4<br>Interval: [0, 3]<br>Expected root: <i>x</i> ≈ 2</p>
+
+      <h3>4. Solution using NUMERIX</h3>
+      <div class="code-block"><small>C - Tutorial 2 example</small><pre><code>#include "numerix.h"
 
 #include &lt;math.h&gt;
 #include &lt;stdio.h&gt;
@@ -1375,598 +1337,68 @@ int main(void)
         return 1;
     }
 
+    printf("f(x) = x^2 - 4\n");
+    printf("Interval: [0, 3]\n");
     printf("Method: %s\n", result.algorithm ? result.algorithm : "brent");
-    printf("Root:   %.10f\n", result.value);
-    printf("Expected: 2.0000000000\n");
-    printf("Residual:  %.3e\n", result.residual);
+    printf("Root:   x = %.10f\n", result.value);
+    printf("Expected: x = 2.0000000000\n");
+    printf("Residual: %.3e\n", result.residual);
     printf("Iterations: %zu\n", result.iterations);
-    printf("Function evaluations: %zu\n", result.function_evaluations);
 
     return fabs(result.value - 2.0) &lt; 1e-6 ? 0 : 1;
 }
-</code><button class="copy-button">copy</button></div></div>
-    <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -I .\include .\tutorials\tutorial_02_callback_root.c `
-    .\libnumerix.a -lm -o .\tutorial_02_callback_root.exe
+</code></pre><button class="copy-button">copy</button></div></div>
 
-.\tutorial_02_callback_root.exe
-</code><button class="copy-button">copy</button></div></div>
-    <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>Linux · libnumerix.a</small></div><pre><span class="out">Method: brent_dekker</span>
-<span class="out">Root:   1.9999999998</span>
-<span class="out">Expected: 2.0000000000</span>
-<span class="out">Residual:  -7.969e-10</span>
-<span class="out">Iterations: 29</span>
-<span class="out">Function evaluations: 31</span>
-</pre></div>
-    <p>The callback is fully defined (<i>f</i>(<i>x</i>) = <i>x</i>²−4). Options are initialized with <code>numerix_options_init</code>. The solver returns a result with root, residual, iteration count, and evaluation count. No dynamic allocation occurs, so no explicit destroy is needed.</p>
+      <h3>5. Understand the code</h3>
+      <ul>
+        <li><code>numerix_root_brent</code> — Finds a root using Brent's method, which combines bisection, secant, and inverse quadratic interpolation for reliability and speed.</li>
+        <li><code>result.value</code> — The computed root.</li>
+        <li><code>result.residual</code> — How close <i>f</i>(<i>root</i>) is to zero. Smaller is better.</li>
+        <li><code>result.iterations</code> — How many iterations the method took.</li>
+        <li><code>result.algorithm</code> — The name of the algorithm used (e.g. "brent_dekker").</li>
+      </ul>
 
-    <h3>Tutorial 3 — Root finding with an expression string</h3>
-    <p>Solves <i>x</i>²−4 = 0 on [0, 3] using the expression engine: compile the string, initialize a callback context, and pass <code>numerix_expression_callback</code> to Brent's method.</p>
-    <div class="code-block"><small>C · Complete source</small><pre><code>#include &lt;numerix.h&gt;
+      <h3>6. Run on Windows</h3>
+      <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include documentation/project_showcase/tutorials/tutorial_02_callback_root.c build/windows-release/libnumerix.a -lm -o build/windows-release/tutorial_02_root_finding.exe
+.\build\windows-release\tutorial_02_root_finding.exe
+</pre><button class="copy-button">copy</button></div></div>
 
-#include &lt;math.h&gt;
-#include &lt;stdio.h&gt;
-
-int main(void)
-{
-    numerix_expression *expression = NULL;
-    numerix_expression_callback_context callback_context;
-    numerix_options options;
-    numerix_result result;
-    numerix_error error;
-    numerix_status status;
-
-    status = numerix_expression_compile("x^2 - 4", &amp;expression, &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "Expression compile failed: %s\n", error.message);
-        return 1;
-    }
-
-    status = numerix_expression_callback_context_init(
-        &amp;callback_context, expression, &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "Callback context init failed: %s\n", error.message);
-        numerix_expression_destroy(expression);
-        return 1;
-    }
-
-    numerix_options_init(&amp;options);
-    status = numerix_root_brent(
-        numerix_expression_callback,
-        &amp;callback_context,
-        0.0,
-        3.0,
-        &amp;options,
-        &amp;result,
-        &amp;error);
-
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "Root solve failed: %s\n", error.message);
-        numerix_expression_destroy(expression);
-        return 1;
-    }
-
-    printf("Method: %s\n", result.algorithm ? result.algorithm : "brent");
-    printf("Root of x^2 - 4 on [0, 3]: %.10f\n", result.value);
-    printf("Expected: 2.0000000000\n");
-    printf("Residual:  %.3e\n", result.residual);
-    printf("Iterations: %zu\n", result.iterations);
-
-    numerix_expression_destroy(expression);
-
-    return fabs(result.value - 2.0) &lt; 1e-6 ? 0 : 1;
-}
-</code><button class="copy-button">copy</button></div></div>
-    <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -I .\include .\tutorials\tutorial_03_expression_root.c `
-    .\libnumerix.a -lm -o .\tutorial_03_expression_root.exe
-
-.\tutorial_03_expression_root.exe
-</code><button class="copy-button">copy</button></div></div>
-    <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>Linux · libnumerix.a</small></div><pre><span class="out">Method: brent_dekker</span>
-<span class="out">Root of x^2 - 4 on [0, 3]: 1.9999999998</span>
-<span class="out">Expected: 2.0000000000</span>
-<span class="out">Residual:  -7.969e-10</span>
+      <h3>7. Expected output</h3>
+      <div class="terminal"><div><span>● ● ●</span><b>EXPECTED OUTPUT</b><small>Linux verification · libnumerix.a 0.2.0-rc1</small></div><pre><span class="out">f(x) = x^2 - 4</span>
+<span class="out">Interval: [0, 3]</span>
+<span class="out">Method: brent_dekker</span>
+<span class="out">Root:   x = 1.9999999998</span>
+<span class="out">Expected: x = 2.0000000000</span>
+<span class="out">Residual: -7.969e-10</span>
 <span class="out">Iterations: 29</span>
 </pre></div>
-    <p>The sequence is: <code>numerix_expression_compile</code> → <code>numerix_expression_callback_context_init</code> → <code>numerix_root_brent</code> with <code>numerix_expression_callback</code>. The compiled expression is owned by the caller and destroyed with <code>numerix_expression_destroy</code>.</p>
 
-    <h3>Tutorial 4 — Same problem using both input methods</h3>
-    <p>One program solves <i>x</i>²−4 = 0 twice: Version A uses a C callback; Version B compiles "<i>x</i>² − 4" as an expression string and uses the callback adapter. Both use Brent's method and print/compare their roots.</p>
-    <div class="code-block"><small>C · Complete source</small><pre><code>#include &lt;numerix.h&gt;
+      <h3>8. Try it yourself</h3>
+      <p>Find the square root of 9 by solving <i>f</i>(<i>x</i>) = <i>x</i>² − 9 = 0 on [0, 4].</p>
 
-#include &lt;math.h&gt;
-#include &lt;stdio.h&gt;
+      <details class="exercise-solution">
+        <summary>Solution to the exercise</summary>
+        <p>Change <code>return x * x - 4.0;</code> to <code>return x * x - 9.0;</code> and the interval to <code>0.0, 4.0</code>. The root is <i>x</i> = 3.</p>
+      </details>
+    </section>
 
-static double f_callback(double x, void *user_data)
-{
-    (void)user_data;
-    return x * x - 4.0;
-}
+    <!-- Tutorial 3 -->
+    <section id="tutorial-03">
+      <div class="section-anchor"></div>
+      <div class="eyebrow">Tutorial 3 · Calculate the area under a curve</div>
+      <h2>Calculate the area under a curve</h2>
 
-int main(void)
-{
-    numerix_options options;
-    numerix_result result_a;
-    numerix_result result_b;
-    numerix_error error;
-    numerix_status status;
+      <h3>1. What are we trying to solve?</h3>
+      <p>Calculate the area under the curve <i>f</i>(<i>x</i>) = <i>x</i> between <i>x</i> = 0 and <i>x</i> = 2. This is a definite integral, written ∫₀² <i>x</i> <i>dx</i>. The answer is 2.</p>
 
-    numerix_expression *expression = NULL;
-    numerix_expression_callback_context callback_context;
+      <h3>2. Understand the concept</h3>
+      <p>Numerical integration approximates the area under a curve by dividing the interval into small panels and summing up the areas. NUMERIX offers Simpson's rule, which is more accurate than the simple trapezoid rule for smooth functions.</p>
 
-    numerix_options_init(&amp;options);
+      <h3>3. Example problem</h3>
+      <p>Function: <i>f</i>(<i>x</i>) = <i>x</i><br>Interval: [0, 2]<br>Panels: 100<br>Expected area: 2</p>
 
-    status = numerix_root_brent(
-        f_callback, NULL, 0.0, 3.0, &amp;options, &amp;result_a, &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "Version A (callback) failed: %s\n", error.message);
-        return 1;
-    }
-
-    printf("Version A (C callback):\n");
-    printf("  Method: %s\n", result_a.algorithm ? result_a.algorithm : "brent");
-    printf("  Root:   %.10f\n", result_a.value);
-    printf("  Residual: %.3e\n", result_a.residual);
-
-    status = numerix_expression_compile("x^2 - 4", &amp;expression, &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "Expression compile failed: %s\n", error.message);
-        return 1;
-    }
-
-    status = numerix_expression_callback_context_init(
-        &amp;callback_context, expression, &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "Callback context init failed: %s\n", error.message);
-        numerix_expression_destroy(expression);
-        return 1;
-    }
-
-    status = numerix_root_brent(
-        numerix_expression_callback,
-        &amp;callback_context,
-        0.0,
-        3.0,
-        &amp;options,
-        &amp;result_b,
-        &amp;error);
-
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "Version B (expression) failed: %s\n", error.message);
-        numerix_expression_destroy(expression);
-        return 1;
-    }
-
-    printf("Version B (expression string):\n");
-    printf("  Method: %s\n", result_b.algorithm ? result_b.algorithm : "brent");
-    printf("  Root:   %.10f\n", result_b.value);
-    printf("  Residual: %.3e\n", result_b.residual);
-
-    printf("Difference: %.3e\n", fabs(result_a.value - result_b.value));
-
-    numerix_expression_destroy(expression);
-
-    return (fabs(result_a.value - 2.0) &lt; 1e-6 &amp;&amp;
-            fabs(result_b.value - 2.0) &lt; 1e-6) ? 0 : 1;
-}
-</code><button class="copy-button">copy</button></div></div>
-    <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -I .\include .\tutorials\tutorial_04_both_input_methods.c `
-    .\libnumerix.a -lm -o .\tutorial_04_both_input_methods.exe
-
-.\tutorial_04_both_input_methods.exe
-</code><button class="copy-button">copy</button></div></div>
-    <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>Linux · libnumerix.a</small></div><pre><span class="out">Version A (C callback):</span>
-<span class="out">  Method: brent_dekker</span>
-<span class="out">  Root:   1.9999999998</span>
-<span class="out">  Residual: -7.969e-10</span>
-<span class="out">Version B (expression string):</span>
-<span class="out">  Method: brent_dekker</span>
-<span class="out">  Root:   1.9999999998</span>
-<span class="out">  Residual: -7.969e-10</span>
-<span class="out">Difference: 0.000e+00</span>
-</pre></div>
-    <p>The mathematical problem is identical; only the function-input mechanism differs (compiled function pointer vs parsed expression string through the adapter). Both converge to the same root.</p>
-
-    <h3>Tutorial 5 — Piecewise functions</h3>
-    <p>Defines <i>f</i>(<i>x</i>) = <i>x</i>² for <i>x</i>&lt;0 and <i>f</i>(<i>x</i>) = 2<i>x</i> for <i>x</i>≥0, evaluates at representative points, and integrates on [−2, 2]. Expected integral ≈ 20/3 ≈ 6.6667.</p>
-    <div class="code-block"><small>C · Complete source</small><pre><code>#include &lt;numerix.h&gt;
-
-#include &lt;math.h&gt;
-#include &lt;stdio.h&gt;
-
-int main(void)
-{
-    numerix_piecewise_function *function = NULL;
-    numerix_result result;
-    numerix_error error;
-    numerix_status status;
-    double value;
-
-    status = numerix_piecewise_create(&amp;function, &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "piecewise create failed: %s\n", error.message);
-        return 1;
-    }
-
-    status = numerix_piecewise_add_expression(
-        function, -INFINITY, 0.0, 0, 0, "x^2", &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "add segment 1 failed: %s\n", error.message);
-        numerix_piecewise_destroy(function);
-        return 1;
-    }
-
-    status = numerix_piecewise_add_expression(
-        function, 0.0, INFINITY, 1, 0, "2*x", &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "add segment 2 failed: %s\n", error.message);
-        numerix_piecewise_destroy(function);
-        return 1;
-    }
-
-    status = numerix_piecewise_evaluate(function, -2.0, &amp;value, &amp;error);
-    if (status == NUMERIX_STATUS_SUCCESS)
-        printf("f(-2) = %.6f  (expected 4.000000)\n", value);
-    else
-        fprintf(stderr, "evaluate at -2 failed: %s\n", error.message);
-
-    status = numerix_piecewise_evaluate(function, 0.0, &amp;value, &amp;error);
-    if (status == NUMERIX_STATUS_SUCCESS)
-        printf("f( 0) = %.6f  (expected 0.000000)\n", value);
-    else
-        fprintf(stderr, "evaluate at 0 failed: %s\n", error.message);
-
-    status = numerix_piecewise_evaluate(function, 2.0, &amp;value, &amp;error);
-    if (status == NUMERIX_STATUS_SUCCESS)
-        printf("f( 2) = %.6f  (expected 4.000000)\n", value);
-    else
-        fprintf(stderr, "evaluate at 2 failed: %s\n", error.message);
-
-    status = numerix_piecewise_integrate_trapezoid(
-        function, -2.0, 2.0, 100, NULL, &amp;result, &amp;error);
-    if (status == NUMERIX_STATUS_SUCCESS)
-    {
-        printf("Integral on [-2, 2] = %.8f  (expected ≈ 6.66666667)\n", result.value);
-    }
-    else
-    {
-        fprintf(stderr, "integration failed: %s\n", error.message);
-    }
-
-    numerix_piecewise_destroy(function);
-
-    return 0;
-}
-</code><button class="copy-button">copy</button></div></div>
-    <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -I .\include .\tutorials\tutorial_05_piecewise.c `
-    .\libnumerix.a -lm -o .\tutorial_05_piecewise.exe
-
-.\tutorial_05_piecewise.exe
-</code><button class="copy-button">copy</button></div></div>
-    <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>Linux · libnumerix.a</small></div><pre><span class="out">f(-2) = 4.000000  (expected 4.000000)</span>
-<span class="out">f( 0) = 0.000000  (expected 0.000000)</span>
-<span class="out">f( 2) = 4.000000  (expected 4.000000)</span>
-<span class="out">Integral on [-2, 2] = 6.66680000  (expected ≈ 6.66666667)</span>
-</pre></div>
-    <p>Segment 1 uses <code>include_lower=0, include_upper=0</code> (open on both sides at 0). Segment 2 uses <code>include_lower=1, include_upper=0</code> (closed at 0, open at infinity). The piecewise object owns the compiled segment expressions; destroy it with <code>numerix_piecewise_destroy</code>.</p>
-
-    <h3>Tutorial 6 — Automatic algorithm recommendation and execution</h3>
-    <p>Solves <i>x</i>²−2 = 0 on [0, 2] with a derivative available. Demonstrates <code>numerix_recommend_algorithm</code> (recommendation) and <code>numerix_root_solve_auto</code> (automatic execution) as distinct steps.</p>
-    <div class="code-block"><small>C · Complete source</small><pre><code>#include &lt;numerix.h&gt;
-
-#include &lt;math.h&gt;
-#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
-
-static double f(double x, void *user_data)
-{
-    (void)user_data;
-    return x * x - 2.0;
-}
-
-static double df(double x, void *user_data)
-{
-    (void)user_data;
-    return 2.0 * x;
-}
-
-static void print_recommendation(const numerix_recommendation *rec)
-{
-    printf("Recommended algorithm: %s\n",
-           numerix_algorithm_name(rec-&gt;recommended_algorithm));
-    printf("Suitability:           %d\n", (int)rec-&gt;suitability);
-    printf("Reason:                %s\n", rec-&gt;reason[0]);
-    if (rec-&gt;limitation[0][0] != '\0')
-        printf("Limitation:            %s\n", rec-&gt;limitation[0]);
-    printf("Sign-changing bracket: %s\n",
-           rec-&gt;sign_changing_bracket ? "yes" : "no");
-    printf("Derivative available:  %s\n",
-           rec-&gt;derivative_available ? "yes" : "no");
-}
-
-int main(void)
-{
-    numerix_recommendation_request request;
-    numerix_recommendation recommendation;
-    numerix_root_selection_report report;
-    numerix_result result;
-    numerix_error error;
-    numerix_status status;
-
-    memset(&amp;request, 0, sizeof(request));
-    request.category = NUMERIX_PROBLEM_ROOT_FINDING;
-    request.representation = NUMERIX_REPRESENTATION_CALLBACK;
-    request.function = f;
-    request.derivative = df;
-    request.problem.root.lower = 0.0;
-    request.problem.root.upper = 2.0;
-    request.problem.root.initial = 1.0;
-    request.problem.root.has_bracket = 1;
-    request.problem.root.has_initial = 1;
-
-    status = numerix_recommend_algorithm(
-        &amp;request, &amp;recommendation, &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "Recommendation failed: %s\n", error.message);
-        return 1;
-    }
-    print_recommendation(&amp;recommendation);
-
-    status = numerix_root_solve_auto(
-        &amp;request, NULL, &amp;result, &amp;report, &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "Automatic solve failed: %s\n", error.message);
-        return 1;
-    }
-
-    printf("\nAutomatic execution result:\n");
-    printf("  Initially selected: %s\n",
-           numerix_algorithm_name(report.initially_selected));
-    printf("  Final algorithm:    %s\n",
-           numerix_algorithm_name(report.final_algorithm));
-    printf("  Fallback used:      %s\n",
-           report.fallback_used ? "yes" : "no");
-    printf("  Root:               %.12f\n", result.value);
-    printf("  Expected:           %.12f\n", sqrt(2.0));
-    printf("  Residual:           %.3e\n", result.residual);
-    printf("  Iterations:         %zu\n", result.iterations);
-
-    return fabs(result.value - sqrt(2.0)) &lt; 1e-6 ? 0 : 1;
-}
-</code><button class="copy-button">copy</button></div></div>
-    <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -I .\include .\tutorials\tutorial_06_algorithm_selection.c `
-    .\libnumerix.a -lm -o .\tutorial_06_algorithm_selection.exe
-
-.\tutorial_06_algorithm_selection.exe
-</code><button class="copy-button">copy</button></div></div>
-    <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>Linux · libnumerix.a</small></div><pre><span class="out">Recommended algorithm: safeguarded_newton</span>
-<span class="out">Suitability:           2</span>
-<span class="out">Reason:                A sign-changing bracket and an in-bracket initial estimate are available; the derivative can accelerate progress while the bracket is retained.</span>
-<span class="out">Limitation:            Derivative quality is not proven, and the method targets one root in this bracket.</span>
-<span class="out">Sign-changing bracket: yes</span>
-<span class="out">Derivative available:  yes</span>
-<span class="out"></span>
-<span class="out">Automatic execution result:</span>
-<span class="out">  Initially selected: safeguarded_newton</span>
-<span class="out">  Final algorithm:    safeguarded_newton</span>
-<span class="out">  Fallback used:      no</span>
-<span class="out">  Root:               1.414213562373</span>
-<span class="out">  Expected:           1.414213562373</span>
-<span class="out">  Residual:           -4.441e-16</span>
-<span class="out">  Iterations:         6</span>
-</pre></div>
-    <p>Recommendation (<code>numerix_recommend_algorithm</code>) and execution (<code>numerix_root_solve_auto</code>) are separate. Fallback only occurs if the initially selected method fails and <code>enable_fallback</code> is set; in this run safeguarded Newton succeeded directly, so no fallback was used.</p>
-
-    <h3>Tutorial 7 — Execution monitoring and step-by-step execution</h3>
-    <p>Solves <i>x</i>²−2 = 0 on [0, 2] with Bisection and a step callback that prints each iteration's interval, midpoint, and residual.</p>
-    <div class="code-block"><small>C · Complete source</small><pre><code>#include &lt;numerix.h&gt;
-
-#include &lt;math.h&gt;
-#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
-
-static double square_minus_two(double x, void *user_data)
-{
-    (void)user_data;
-    return x * x - 2.0;
-}
-
-static void print_step(numerix_managed_execution *execution,
-                       const numerix_execution_step *step,
-                       void *user_data)
-{
-    (void)execution;
-    (void)user_data;
-    printf("step %zu: interval=[%.8f, %.8f], midpoint=%.8f, f=%.3e\n",
-           step-&gt;number, step-&gt;interval_lower, step-&gt;interval_upper,
-           step-&gt;midpoint, step-&gt;residual);
-}
-
-int main(void)
-{
-    numerix_recommendation_request request;
-    numerix_managed_execution_options options;
-    numerix_managed_execution *execution = NULL;
-    numerix_execution_summary summary;
-    numerix_error error;
-    numerix_status status;
-
-    memset(&amp;request, 0, sizeof(request));
-    request.category = NUMERIX_PROBLEM_ROOT_FINDING;
-    request.representation = NUMERIX_REPRESENTATION_CALLBACK;
-    request.function = square_minus_two;
-    request.problem.root.lower = 0.0;
-    request.problem.root.upper = 2.0;
-    request.problem.root.has_bracket = 1;
-
-    memset(&amp;options, 0, sizeof(options));
-    options.root_selection.mode = NUMERIX_SELECTION_EXPLICIT;
-    options.root_selection.explicit_algorithm = NUMERIX_ALGORITHM_BISECTION;
-    options.step_callback = print_step;
-
-    status = numerix_managed_execution_create(
-        &amp;request, &amp;options, &amp;execution, &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "create failed: %s\n", error.message);
-        return 1;
-    }
-
-    status = numerix_managed_execution_run(execution, &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "run failed: %s\n", error.message);
-        numerix_managed_execution_destroy(execution);
-        return 1;
-    }
-
-    status = numerix_managed_execution_get_summary(
-        execution, &amp;summary, &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "summary failed: %s\n", error.message);
-        numerix_managed_execution_destroy(execution);
-        return 1;
-    }
-
-    printf("root: %.12f\n", summary.result.value);
-    if (isfinite(summary.result.residual))
-        printf("residual: %.3e\n", summary.result.residual);
-    printf("iterations: %zu\n", summary.iterations);
-    printf("function evaluations: %zu\n", summary.function_evaluations);
-
-    numerix_managed_execution_destroy(execution);
-
-    return fabs(summary.result.value - sqrt(2.0)) &lt; 1e-6 ? 0 : 1;
-}
-</code><button class="copy-button">copy</button></div></div>
-    <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -I .\include .\tutorials\tutorial_07_execution_monitoring.c `
-    .\libnumerix.a -lm -o .\tutorial_07_execution_monitoring.exe
-
-.\tutorial_07_execution_monitoring.exe
-</code><button class="copy-button">copy</button></div></div>
-    <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>Linux · libnumerix.a</small></div><pre><span class="out">step 1: interval=[1.00000000, 2.00000000], midpoint=1.00000000, f=-1.000e+00</span>
-<span class="out">step 2: interval=[1.00000000, 1.50000000], midpoint=1.50000000, f=2.500e-01</span>
-<span class="out">step 3: interval=[1.25000000, 1.50000000], midpoint=1.25000000, f=-4.375e-01</span>
-<span class="out">... (continues until convergence) ...</span>
-<span class="out">root: 1.414213553071</span>
-<span class="out">residual: -2.631e-08</span>
-<span class="out">iterations: 27</span>
-<span class="out">function evaluations: 29</span>
-</pre></div>
-    <p>Pause/resume is supported at Bisection step boundaries only; it is not universal across all methods. The step callback fires synchronously at each Bisection step. The managed execution object is owned by the caller and destroyed with <code>numerix_managed_execution_destroy</code>.</p>
-
-    <h3>Tutorial 8 — Numerical diagnostics</h3>
-    <p>Solves <i>x</i>²−2 = 0 with Bisection, then analyzes the execution with <code>numerix_diagnostics_analyze</code> to report residual, estimated error, reliability class, and root conditioning.</p>
-    <div class="code-block"><small>C · Complete source</small><pre><code>#include &lt;numerix.h&gt;
-
-#include &lt;math.h&gt;
-#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
-
-static double f(double x, void *user_data)
-{
-    (void)user_data;
-    return x * x - 2.0;
-}
-
-int main(void)
-{
-    numerix_recommendation_request request;
-    numerix_execution_options execution_options;
-    numerix_diagnostics_options diagnostics_options;
-    numerix_diagnostics_report report;
-    numerix_error error;
-    numerix_status status;
-
-    memset(&amp;request, 0, sizeof(request));
-    request.category = NUMERIX_PROBLEM_ROOT_FINDING;
-    request.representation = NUMERIX_REPRESENTATION_CALLBACK;
-    request.function = f;
-    request.problem.root.lower = 0.0;
-    request.problem.root.upper = 2.0;
-    request.problem.root.has_bracket = 1;
-
-    memset(&amp;execution_options, 0, sizeof(execution_options));
-    execution_options.explicit_algorithm = NUMERIX_ALGORITHM_BISECTION;
-
-    numerix_execution_output output;
-    memset(&amp;output, 0, sizeof(output));
-
-    status = numerix_execute_recommended(
-        &amp;request, &amp;execution_options, &amp;output, &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "execute_recommended failed: %s\n", error.message);
-        return 1;
-    }
-
-    printf("Algorithm: %s\n", numerix_algorithm_name(output.algorithm));
-    printf("Root:      %.12f\n", output.scalar_result.value);
-    printf("Residual:  %.3e\n", output.scalar_result.residual);
-
-    memset(&amp;diagnostics_options, 0, sizeof(diagnostics_options));
-    diagnostics_options.estimate_root_condition = 1;
-
-    status = numerix_diagnostics_analyze(
-        &amp;request, &amp;output, &amp;diagnostics_options, &amp;report, &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "diagnostics_analyze failed: %s\n", error.message);
-        numerix_execution_output_destroy(&amp;output);
-        return 1;
-    }
-
-    printf("\nDiagnostics:\n");
-    printf("  Residual:           %.3e\n", report.absolute_residual);
-    printf("  Estimated error:    %.3e\n", report.estimated_absolute_error);
-    printf("  Reliability:        %d\n", (int)report.reliability);
-    printf("  Condition estimate: %s %.3e\n",
-           report.has_condition_estimate ? "available" : "unavailable",
-           report.has_condition_estimate ? report.condition_estimate : 0.0);
-
-    if (report.has_residual_tolerance)
-        printf("  Residual tolerance: %s (requested %.3e)\n",
-               report.residual_satisfies_tolerance ? "satisfied" : "not satisfied",
-               report.requested_residual_tolerance);
-
-    numerix_diagnostics_report_destroy(&amp;report);
-    numerix_execution_output_destroy(&amp;output);
-
-    return 0;
-}
-</code><button class="copy-button">copy</button></div></div>
-    <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -I .\include .\tutorials\tutorial_08_diagnostics.c `
-    .\libnumerix.a -lm -o .\tutorial_08_diagnostics.exe
-
-.\tutorial_08_diagnostics.exe
-</code><button class="copy-button">copy</button></div></div>
-    <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>Linux · libnumerix.a</small></div><pre><span class="out">Algorithm: bisection</span>
-<span class="out">Root:      1.414213553071</span>
-<span class="out">Residual:  nan</span>
-<span class="out"></span>
-<span class="out">Diagnostics:</span>
-<span class="out">  Residual:           2.631e-08</span>
-<span class="out">  Estimated error:    1.490e-08</span>
-<span class="out">  Reliability:        1</span>
-<span class="out">  Condition estimate: available 3.536e-01</span>
-</pre></div>
-    <p>The <code>numerix_diagnostics_report</code> distinguishes measured quantities (residual) from heuristic estimates (condition estimate, reliability class). Estimates are marked with <code>is_estimated</code>/<code>is_heuristic</code> flags in the diagnostic records. Destroy both the report (<code>numerix_diagnostics_report_destroy</code>) and output (<code>numerix_execution_output_destroy</code>).</p>
-
-    <h3>Tutorial 9 — Error handling</h3>
-    <p>Deliberately supplies an invalid bracket (<i>x</i>²−4 on [3, 4] where both endpoints are positive) and demonstrates correct failure handling.</p>
-    <div class="code-block"><small>C · Complete source</small><pre><code>#include &lt;numerix.h&gt;
+      <h3>4. Solution using NUMERIX</h3>
+      <div class="code-block"><small>C - Tutorial 3 example</small><pre><code>#include "numerix.h"
 
 #include &lt;math.h&gt;
 #include &lt;stdio.h&gt;
@@ -1974,7 +1406,7 @@ int main(void)
 static double f(double x, void *user_data)
 {
     (void)user_data;
-    return x * x - 4.0;
+    return x;
 }
 
 int main(void)
@@ -1986,274 +1418,582 @@ int main(void)
 
     numerix_options_init(&amp;options);
 
-    status = numerix_root_brent(f, NULL, 3.0, 4.0, &amp;options, &amp;result, &amp;error);
-    if (status == NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "Unexpected success: root = %.10f\n", result.value);
-        return 1;
-    }
-
-    printf("Status:     %s\n", numerix_status_string(status));
-    printf("Error code: %d\n", (int)error.code);
-    printf("Message:    %s\n", error.message);
-
-    puts("Failure handled correctly: no root was produced, no resources leaked.");
-    puts("A silent failure would have printed a garbage root value instead of");
-    puts("rejecting the invalid bracket. Always check the returned status.");
-
-    return 0;
-}
-</code><button class="copy-button">copy</button></div></div>
-    <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -I .\include .\tutorials\tutorial_09_error_handling.c `
-    .\libnumerix.a -lm -o .\tutorial_09_error_handling.exe
-
-.\tutorial_09_error_handling.exe
-</code><button class="copy-button">copy</button></div></div>
-    <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>Linux · libnumerix.a</small></div><pre><span class="out">Status:     invalid input</span>
-<span class="out">Error code: 2</span>
-<span class="out">Message:    invalid input</span>
-<span class="out">Failure handled correctly: no root was produced, no resources leaked.</span>
-<span class="out">A silent failure would have printed a garbage root value instead of</span>
-<span class="out">rejecting the invalid bracket. Always check the returned status.</span>
-</pre></div>
-    <p>The status returned is <code>NUMERIX_STATUS_INVALID_INPUT</code> (value 2) for a non-bracketing interval. Always check every returned status before using result fields; numerical software must fail safely.</p>
-
-    <h3>Tutorial 10 — Linear algebra: Gaussian elimination</h3>
-    <p>Solves 2<i>x</i>+<i>y</i>=5, <i>x</i>+3<i>y</i>=6 using <code>numerix_linear_solve_gaussian</code>. Expected: <i>x</i>=1.8, <i>y</i>=1.4.</p>
-    <div class="code-block"><small>C · Complete source</small><pre><code>#include &lt;numerix.h&gt;
-
-#include &lt;math.h&gt;
-#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-
-int main(void)
-{
-    numerix_matrix *a = NULL;
-    numerix_vector *b = NULL;
-    numerix_vector *x = NULL;
-    numerix_error error;
-    numerix_status status;
-    double residual = 0.0;
-    size_t i;
-
-    status = numerix_matrix_create(2, 2, &amp;a, &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "matrix create failed: %s\n", error.message);
-        return 1;
-    }
-    a->data[0] = 2.0; a->data[1] = 1.0;
-    a->data[2] = 1.0; a->data[3] = 3.0;
-
-    status = numerix_vector_create(2, &amp;b, &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "vector create failed: %s\n", error.message);
-        numerix_matrix_destroy(a);
-        return 1;
-    }
-    b->data[0] = 5.0;
-    b->data[1] = 6.0;
-
-    status = numerix_linear_solve_gaussian(a, b, NULL, &amp;x, &amp;residual, &amp;error);
-    if (status != NUMERIX_STATUS_SUCCESS)
-    {
-        fprintf(stderr, "linear solve failed: %s\n", error.message);
-        numerix_vector_destroy(b);
-        numerix_matrix_destroy(a);
-        return 1;
-    }
-
-    printf("Solution:\n");
-    for (i = 0; i &lt; x->size; ++i)
-        printf("  x[%zu] = %.10f\n", i, x->data[i]);
-    printf("Expected: x[0] = 1.8, x[1] = 1.4\n");
-    if (residual != 0.0 || isfinite(residual))
-        printf("Residual: %.3e\n", residual);
-
-    double x0 = x->data[0];
-    double x1 = x->data[1];
-
-    numerix_vector_destroy(x);
-    numerix_vector_destroy(b);
-    numerix_matrix_destroy(a);
-
-    return (fabs(x0 - 1.8) &lt; 1e-6 &amp;&amp; fabs(x1 - 1.4) &lt; 1e-6) ? 0 : 1;
-}
-</code><button class="copy-button">copy</button></div></div>
-    <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -I .\include .\tutorials\tutorial_10_linear_algebra.c `
-    .\libnumerix.a -lm -o .\tutorial_10_linear_algebra.exe
-
-.\tutorial_10_linear_algebra.exe
-</code><button class="copy-button">copy</button></div></div>
-    <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>Linux · libnumerix.a</small></div><pre><span class="out">Solution:</span>
-<span class="out">  x[0] = 1.8000000000</span>
-<span class="out">  x[1] = 1.4000000000</span>
-<span class="out">Expected: x[0] = 1.8, x[1] = 1.4</span>
-<span class="out">Residual: 8.882e-16</span>
-</pre></div>
-    <p>Matrix and vector are created with <code>numerix_matrix_create</code>/<code>numerix_vector_create</code> and destroyed on both success and failure paths to avoid leaks. Solution values are copied before destruction to avoid use-after-free.</p>
-
-    <h3>Tutorial 11 — Numerical integration</h3>
-    <p>Integrates sin(<i>x</i>) on [0, π] using adaptive Simpson. Expected: 2.</p>
-    <div class="code-block"><small>C · Complete source</small><pre><code>#include &lt;numerix.h&gt;
-
-#include &lt;math.h&gt;
-#include &lt;stdio.h&gt;
-
-static double sin_func(double x, void *user_data)
-{
-    (void)user_data;
-    return sin(x);
-}
-
-int main(void)
-{
-    numerix_options options;
-    numerix_result result;
-    numerix_error error;
-    numerix_status status;
-    const double pi = 3.14159265358979323846;
-    const double analytical = 2.0;
-
-    numerix_options_init(&amp;options);
-
-    status = numerix_integrate_adaptive_simpson(
-        sin_func, NULL, 0.0, pi, &amp;options, 24, &amp;result, &amp;error);
+    status = numerix_integrate_simpson(f, NULL, 0.0, 2.0, 100, &amp;options, &amp;result, &amp;error);
     if (status != NUMERIX_STATUS_SUCCESS)
     {
         fprintf(stderr, "Integration failed: %s\n", error.message);
         return 1;
     }
 
-    printf("Method: adaptive Simpson\n");
-    printf("Integral of sin(x) on [0, pi]: %.10f\n", result.value);
-    printf("Analytical:                  %.10f\n", analytical);
-    printf("Absolute error:              %.3e\n", fabs(result.value - analytical));
-    if (isfinite(result.estimated_error))
-        printf("Estimated error:             %.3e\n", result.estimated_error);
-    printf("Function evaluations:        %zu\n", result.function_evaluations);
+    printf("f(x) = x\n");
+    printf("Interval: [0, 2]\n");
+    printf("Panels: 100\n");
+    printf("Area under curve: %.10f\n", result.value);
+    printf("Expected: 2.0000000000\n");
+    printf("Estimated error: %.3e\n", result.estimated_error);
 
-    return fabs(result.value - analytical) &lt; 1e-6 ? 0 : 1;
+    return fabs(result.value - 2.0) &lt; 1e-6 ? 0 : 1;
 }
-</code><button class="copy-button">copy</button></div></div>
-    <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -I .\include .\tutorials\tutorial_11_integration.c `
-    .\libnumerix.a -lm -o .\tutorial_11_integration.exe
+</code></pre><button class="copy-button">copy</button></div></div>
 
-.\tutorial_11_integration.exe
-</code><button class="copy-button">copy</button></div></div>
-    <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>Linux · libnumerix.a</small></div><pre><span class="out">Method: adaptive Simpson</span>
-<span class="out">Integral of sin(x) on [0, pi]: 2.0000000000</span>
-<span class="out">Analytical:                  2.0000000000</span>
-<span class="out">Absolute error:              2.514e-13</span>
-<span class="out">Estimated error:             1.852e-08</span>
-<span class="out">Function evaluations:        197</span>
+      <h3>5. Understand the code</h3>
+      <ul>
+        <li><code>numerix_integrate_simpson</code> — Approximates ∫ₐᵇ <i>f</i>(<i>x</i>) <i>dx</i> using Simpson's rule with the specified number of panels.</li>
+        <li><code>0.0, 2.0</code> — The lower and upper limits of integration (<i>a</i> and <i>b</i>).</li>
+        <li><code>100</code> — Number of panels. More panels = more accuracy but more computation.</li>
+        <li><code>result.value</code> — The estimated integral (area under the curve).</li>
+      </ul>
+
+      <h3>6. Run on Windows</h3>
+      <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/05_integration.c build/windows-release/libnumerix.a -lm -o build/windows-release/tutorial_03_integration.exe
+.\build\windows-release\tutorial_03_integration.exe
+</pre><button class="copy-button">copy</button></div></div>
+
+      <h3>7. Expected output</h3>
+      <div class="terminal"><div><span>● ● ●</span><b>EXPECTED OUTPUT</b><small>Linux verification · libnumerix.a 0.2.0-rc1</small></div><pre><span class="out">f(x) = x</span>
+<span class="out">Interval: [0, 2]</span>
+<span class="out">Panels: 100</span>
+<span class="out">Area under curve: 2.0000000000</span>
+<span class="out">Expected: 2.0000000000</span>
+<span class="out">Estimated error: 0.000e+00</span>
 </pre></div>
-    <p>Uses <code>numerix_integrate_adaptive_simpson</code> with max depth 24. The numerical result matches the analytical value (2.0) to ~1e-13. The estimated error is a heuristic bound, not a guarantee.</p>
 
-    <h3>Tutorial 12 — Ordinary differential equations using RK4</h3>
-    <p>Solves <i>y</i>₁′=<i>y</i>₂, <i>y</i>₂′=−<i>y</i>₁ with <i>y</i>₁(0)=1, <i>y</i>₂(0)=0 using RK4, reaching <i>x</i>≈6.3 ≈ 2π.</p>
-    <div class="code-block"><small>C · Complete source</small><pre><code>#include &lt;numerix.h&gt;
+      <h3>8. Try it yourself</h3>
+      <p>Integrate <i>f</i>(<i>x</i>) = <i>x</i> from 0 to 4. What area do you get?</p>
+
+      <details class="exercise-solution">
+        <summary>Solution to the exercise</summary>
+        <p>Change <code>0.0, 2.0</code> to <code>0.0, 4.0</code>. The area under <i>f</i>(<i>x</i>) = <i>x</i> from 0 to 4 is 8 (since ½ × 4² = 8).</p>
+      </details>
+    </section>
+
+    <!-- Tutorial 4 -->
+    <section id="tutorial-04">
+      <div class="section-anchor"></div>
+      <div class="eyebrow">Tutorial 4 · Find the slope of a curve</div>
+      <h2>Find the slope of a curve</h2>
+
+      <h3>1. What are we trying to solve?</h3>
+      <p>Find the derivative of <i>f</i>(<i>x</i>) = <i>x</i>² at <i>x</i> = 3. The derivative tells you the slope of the curve at that point. The answer is approximately 6.</p>
+
+      <h3>2. Understand the concept</h3>
+      <p>Numerical differentiation estimates the slope (derivative) of a function at a point by evaluating the function at nearby points and computing the slope of the secant line. NUMERIX uses central differences for better accuracy.</p>
+
+      <h3>3. Example problem</h3>
+      <p>Function: <i>f</i>(<i>x</i>) = <i>x</i>²<br>Point: <i>x</i> = 3<br>Expected derivative: f′(3) ≈ 6</p>
+
+      <h3>4. Solution using NUMERIX</h3>
+      <div class="code-block"><small>C - Tutorial 4 example</small><pre><code>#include "numerix.h"
 
 #include &lt;math.h&gt;
 #include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
 
-static numerix_status oscillator(double x, const double *y, size_t dimension,
-                                  double *dydx, void *user_data)
+static double f(double x, void *user_data)
+{
+    (void)user_data;
+    return x * x;
+}
+
+int main(void)
+{
+    numerix_options options;
+    numerix_result result;
+    numerix_error error;
+    numerix_status status;
+
+    numerix_options_init(&amp;options);
+
+    status = numerix_diff_central(f, NULL, 3.0, 1e-6, &amp;options, &amp;result, &amp;error);
+    if (status != NUMERIX_STATUS_SUCCESS)
+    {
+        fprintf(stderr, "Differentiation failed: %s\n", error.message);
+        return 1;
+    }
+
+    printf("f(x) = x^2\n");
+    printf("Point: x = 3\n");
+    printf("Step h: 1e-6\n");
+    printf("Derivative: f'(3) = %.10f\n", result.value);
+    printf("Expected: 6.0000000000\n");
+    printf("Estimated error: %.3e\n", result.estimated_error);
+
+    return fabs(result.value - 6.0) &lt; 1e-4 ? 0 : 1;
+}
+</code></pre><button class="copy-button">copy</button></div></div>
+
+      <h3>5. Understand the code</h3>
+      <ul>
+        <li><code>numerix_diff_central</code> — Estimates the derivative using central differences: (<i>f</i>(<i>x</i>+<i>h</i>) − <i>f</i>(<i>x</i>−<i>h</i>)) / (2<i>h</i>).</li>
+        <li><code>3.0</code> — The point at which to compute the derivative.</li>
+        <li><code>1e-6</code> — The step size <i>h</i>. Small but not too small to avoid floating-point rounding errors.</li>
+        <li><code>result.value</code> — The estimated derivative f′(3).</li>
+      </ul>
+
+      <h3>6. Run on Windows</h3>
+      <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/03_differentiation.c build/windows-release/libnumerix.a -lm -o build/windows-release/tutorial_04_differentiation.exe
+.\build\windows-release\tutorial_04_differentiation.exe
+</pre><button class="copy-button">copy</button></div></div>
+
+      <h3>7. Expected output</h3>
+      <div class="terminal"><div><span>● ● ●</span><b>EXPECTED OUTPUT</b><small>Linux verification · libnumerix.a 0.2.0-rc1</small></div><pre><span class="out">f(x) = x^2</span>
+<span class="out">Point: x = 3</span>
+<span class="out">Step h: 1e-6</span>
+<span class="out">Derivative: f'(3) = 6.0000000008</span>
+<span class="out">Expected: 6.0000000000</span>
+<span class="out">Estimated error: 0.000e+00</span>
+</pre></div>
+
+      <h3>8. Try it yourself</h3>
+      <p>Find the derivative of <i>f</i>(<i>x</i>) = <i>x</i>³ at <i>x</i> = 2.</p>
+
+      <details class="exercise-solution">
+        <summary>Solution to the exercise</summary>
+        <p>Change <code>return x * x;</code> to <code>return x * x * x;</code> and the point to <code>2.0</code>. The derivative of <i>x</i>³ is 3<i>x</i>², so at <i>x</i> = 2 the answer is 3 × 4 = 12.</p>
+      </details>
+    </section>
+
+    <!-- Tutorial 5 -->
+    <section id="tutorial-05">
+      <div class="section-anchor"></div>
+      <div class="eyebrow">Tutorial 5 · Estimate a missing value</div>
+      <h2>Estimate a missing value</h2>
+
+      <h3>1. What are we trying to solve?</h3>
+      <p>You know two data points: at <i>x</i> = 0, <i>y</i> = 1 and at <i>x</i> = 2, <i>y</i> = 5. What is <i>y</i> at <i>x</i> = 1? Assuming a straight line between the points, the answer is 3.</p>
+
+      <h3>2. Understand the concept</h3>
+      <p>Interpolation estimates values between known data points. Linear interpolation connects two points with a straight line and reads off the value at any <i>x</i> between them.</p>
+
+      <h3>3. Example problem</h3>
+      <p>Point 1: (0, 1)<br>Point 2: (2, 5)<br>Query: <i>x</i> = 1<br>Expected: <i>y</i> = 3</p>
+
+      <h3>4. Solution using NUMERIX</h3>
+      <div class="code-block"><small>C - Tutorial 5 example</small><pre><code>#include "numerix.h"
+
+#include &lt;math.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    numerix_result result;
+    numerix_error error;
+    numerix_status status;
+
+    status = numerix_interp_linear(0.0, 1.0, 2.0, 5.0, 1.0, &amp;result, &amp;error);
+    if (status != NUMERIX_STATUS_SUCCESS)
+    {
+        fprintf(stderr, "Interpolation failed: %s\n", error.message);
+        return 1;
+    }
+
+    printf("Sample points: (0, 1) and (2, 5)\n");
+    printf("Estimate y at x = 1\n");
+    printf("Interpolated value: y = %.10f\n", result.value);
+    printf("Expected: 3.0000000000\n");
+
+    return fabs(result.value - 3.0) &lt; 1e-6 ? 0 : 1;
+}
+</code></pre><button class="copy-button">copy</button></div></div>
+
+      <h3>5. Understand the code</h3>
+      <ul>
+        <li><code>numerix_interp_linear</code> — Performs linear interpolation between two points (x0, y0) and (x1, y1) at a query point <i>x</i>.</li>
+        <li><code>0.0, 1.0</code> — First point: x0 = 0, y0 = 1.</li>
+        <li><code>2.0, 5.0</code> — Second point: x1 = 2, y1 = 5.</li>
+        <li><code>1.0</code> — The <i>x</i> value at which to estimate <i>y</i>.</li>
+        <li><code>result.value</code> — The interpolated <i>y</i> value.</li>
+      </ul>
+
+      <h3>6. Run on Windows</h3>
+      <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/04_interpolation.c build/windows-release/libnumerix.a -lm -o build/windows-release/tutorial_05_interpolation.exe
+.\build\windows-release\tutorial_05_interpolation.exe
+</pre><button class="copy-button">copy</button></div></div>
+
+      <h3>7. Expected output</h3>
+      <div class="terminal"><div><span>● ● ●</span><b>EXPECTED OUTPUT</b><small>Linux verification · libnumerix.a 0.2.0-rc1</small></div><pre><span class="out">Sample points: (0, 1) and (2, 5)</span>
+<span class="out">Estimate y at x = 1</span>
+<span class="out">Interpolated value: y = 3.0000000000</span>
+<span class="out">Expected: 3.0000000000</span>
+</pre></div>
+
+      <h3>8. Try it yourself</h3>
+      <p>Estimate the value at <i>x</i> = 3 using sample points (1, 2) and (4, 8).</p>
+
+      <details class="exercise-solution">
+        <summary>Solution to the exercise</summary>
+        <p>Change the call to <code>numerix_interp_linear(1.0, 2.0, 4.0, 8.0, 3.0, ...)</code>. The line from (1, 2) to (4, 8) has slope 2, so at <i>x</i> = 3 the value is 2 + 2×(3−1) = 6.</p>
+      </details>
+    </section>
+
+    <!-- Tutorial 6 -->
+    <section id="tutorial-06">
+      <div class="section-anchor"></div>
+      <div class="eyebrow">Tutorial 6 · Solve two equations at once</div>
+      <h2>Solve two equations at once</h2>
+
+      <h3>1. What are we trying to solve?</h3>
+      <p>Solve the system of two linear equations:<br>2<i>x</i> + <i>y</i> = 5<br><i>x</i> + 3<i>y</i> = 6<br>The answer is <i>x</i> ≈ 1.8 and <i>y</i> ≈ 1.4.</p>
+
+      <h3>2. Understand the concept</h3>
+      <p>Linear algebra solves systems of linear equations. We write the system as <i>A</i><i>x</i> = <i>b</i>, where <i>A</i> is a matrix of coefficients, <i>x</i> is the vector of unknowns, and <i>b</i> is the vector of constants. NUMERIX uses Gaussian elimination to solve it.</p>
+
+      <h3>3. Example problem</h3>
+      <p>Matrix A = [[2, 1], [1, 3]]<br>Vector b = [5, 6]<br>Expected: x = 1.8, y = 1.4</p>
+
+      <h3>4. Solution using NUMERIX</h3>
+      <div class="code-block"><small>C - Tutorial 6 example</small><pre><code>#include "numerix.h"
+
+#include &lt;math.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    numerix_error error;
+    numerix_status status;
+    numerix_options options;
+
+    numerix_options_init(&amp;options);
+
+    numerix_matrix *A = NULL;
+    numerix_vector *b = NULL;
+    numerix_vector *x = NULL;
+    double residual = 0.0;
+
+    status = numerix_matrix_create(2, 2, &amp;A, &amp;error);
+    if (status != NUMERIX_STATUS_SUCCESS)
+    {
+        fprintf(stderr, "Matrix create failed: %s\n", error.message);
+        return 1;
+    }
+    A->data[0] = 2.0;
+    A->data[1] = 1.0;
+    A->data[2] = 1.0;
+    A->data[3] = 3.0;
+
+    status = numerix_vector_create(2, &amp;b, &amp;error);
+    if (status != NUMERIX_STATUS_SUCCESS)
+    {
+        fprintf(stderr, "Vector create failed: %s\n", error.message);
+        numerix_matrix_destroy(A);
+        return 1;
+    }
+    b->data[0] = 5.0;
+    b->data[1] = 6.0;
+
+    status = numerix_linear_solve_gaussian(A, b, &amp;options, &amp;x, &amp;residual, &amp;error);
+    if (status != NUMERIX_STATUS_SUCCESS)
+    {
+        fprintf(stderr, "Linear solve failed: %s\n", error.message);
+        numerix_vector_destroy(b);
+        numerix_matrix_destroy(A);
+        return 1;
+    }
+
+    double x_val = x->data[0];
+    double y_val = x->data[1];
+
+    numerix_vector_destroy(x);
+    numerix_vector_destroy(b);
+    numerix_matrix_destroy(A);
+
+    printf("System:\n");
+    printf("  2x + y  = 5\n");
+    printf("  x  + 3y = 6\n");
+    printf("Solution:\n");
+    printf("  x = %.10f\n", x_val);
+    printf("  y = %.10f\n", y_val);
+    printf("Expected: x = 1.8000000000, y = 1.4000000000\n");
+    printf("Residual: %.3e\n", residual);
+
+    return fabs(x_val - 1.8) &lt; 1e-6 &amp;&amp; fabs(y_val - 1.4) &lt; 1e-6 ? 0 : 1;
+}
+</code></pre><button class="copy-button">copy</button></div></div>
+
+      <h3>5. Understand the code</h3>
+      <ul>
+        <li><code>numerix_matrix_create</code> — Creates a 2×2 matrix. Data is stored row-major: data[0], data[1] is row 1; data[2], data[3] is row 2.</li>
+        <li><code>numerix_vector_create</code> — Creates a vector of length 2.</li>
+        <li><code>numerix_linear_solve_gaussian</code> — Solves <i>A</i><i>x</i> = <i>b</i> using Gaussian elimination. Returns the solution vector <i>x</i> and the residual.</li>
+        <li><code>numerix_vector_destroy</code>, <code>numerix_matrix_destroy</code> — Free memory when done. Always destroy what you create.</li>
+      </ul>
+
+      <h3>6. Run on Windows</h3>
+      <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/02_linear_algebra.c build/windows-release/libnumerix.a -lm -o build/windows-release/tutorial_06_linear_algebra.exe
+.\build\windows-release\tutorial_06_linear_algebra.exe
+</pre><button class="copy-button">copy</button></div></div>
+
+      <h3>7. Expected output</h3>
+      <div class="terminal"><div><span>● ● ●</span><b>EXPECTED OUTPUT</b><small>Linux verification · libnumerix.a 0.2.0-rc1</small></div><pre><span class="out">System:</span>
+<span class="out">  2x + y  = 5</span>
+<span class="out">  x  + 3y = 6</span>
+<span class="out">Solution:</span>
+<span class="out">  x = 1.8000000000</span>
+<span class="out">  y = 1.4000000000</span>
+<span class="out">Expected: x = 1.8000000000, y = 1.4000000000</span>
+<span class="out">Residual: 8.882e-16</span>
+</pre></div>
+
+      <h3>8. Try it yourself</h3>
+      <p>Solve: <i>x</i> + <i>y</i> = 3 and 2<i>x</i> − <i>y</i> = 0.</p>
+
+      <details class="exercise-solution">
+        <summary>Solution to the exercise</summary>
+        <p>Matrix A = [[1, 1], [2, -1]], vector b = [3, 0]. Adding the equations: 3<i>x</i> = 3, so <i>x</i> = 1. Then <i>y</i> = 3 − 1 = 2. Expected: <i>x</i> = 1, <i>y</i> = 2.</p>
+      </details>
+    </section>
+
+    <!-- Tutorial 7 -->
+    <section id="tutorial-07">
+      <div class="section-anchor"></div>
+      <div class="eyebrow">Tutorial 7 · Find the minimum of a function</div>
+      <h2>Find the minimum of a function</h2>
+
+      <h3>1. What are we trying to solve?</h3>
+      <p>Find the minimum value of <i>f</i>(<i>x</i>) = (<i>x</i> − 3)². This is a parabola with its lowest point at <i>x</i> = 3, where <i>f</i>(<i>x</i>) = 0.</p>
+
+      <h3>2. Understand the concept</h3>
+      <p>Optimization finds the minimum (or maximum) of a function. NUMERIX uses golden-section search, which repeatedly narrows down an interval that is known to contain the minimum.</p>
+
+      <h3>3. Example problem</h3>
+      <p>Function: <i>f</i>(<i>x</i>) = (<i>x</i> − 3)²<br>Interval: [0, 6]<br>Expected minimum: <i>x</i> ≈ 3, <i>f</i>(<i>x</i>) ≈ 0</p>
+
+      <h3>4. Solution using NUMERIX</h3>
+      <div class="code-block"><small>C - Tutorial 7 example</small><pre><code>#include "numerix.h"
+
+#include &lt;math.h&gt;
+#include &lt;stdio.h&gt;
+
+static double f(double x, void *user_data)
+{
+    (void)user_data;
+    return (x - 3.0) * (x - 3.0);
+}
+
+int main(void)
+{
+    numerix_options options;
+    numerix_result result;
+    numerix_error error;
+    numerix_status status;
+
+    numerix_options_init(&amp;options);
+
+    status = numerix_optimize_golden_section(f, NULL, 0.0, 6.0, &amp;options, &amp;result, &amp;error);
+    if (status != NUMERIX_STATUS_SUCCESS)
+    {
+        fprintf(stderr, "Optimization failed: %s\n", error.message);
+        return 1;
+    }
+
+    printf("f(x) = (x - 3)^2\n");
+    printf("Interval: [0, 6]\n");
+    printf("Minimum at: x = %.10f\n", result.value);
+    double min_f = (result.value - 3.0) * (result.value - 3.0);
+    printf("Minimum value: f(x) = %.10f\n", min_f);
+    printf("Expected: x = 3.0000000000, f(x) = 0.0000000000\n");
+    printf("Iterations: %zu\n", result.iterations);
+
+    return fabs(result.value - 3.0) &lt; 1e-4 ? 0 : 1;
+}
+</code></pre><button class="copy-button">copy</button></div></div>
+
+      <h3>5. Understand the code</h3>
+      <ul>
+        <li><code>numerix_optimize_golden_section</code> — Finds the minimum of a function on a bounded interval using golden-section search.</li>
+        <li><code>0.0, 6.0</code> — The interval [lower, upper] known to contain the minimum.</li>
+        <li><code>result.value</code> — The <i>x</i> at which the minimum occurs.</li>
+        <li><code>result.iterations</code> — How many iterations the search took.</li>
+      </ul>
+
+      <h3>6. Run on Windows</h3>
+      <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/06_optimization.c build/windows-release/libnumerix.a -lm -o build/windows-release/tutorial_07_optimization.exe
+.\build\windows-release\tutorial_07_optimization.exe
+</pre><button class="copy-button">copy</button></div></div>
+
+      <h3>7. Expected output</h3>
+      <div class="terminal"><div><span>● ● ●</span><b>EXPECTED OUTPUT</b><small>Linux verification · libnumerix.a 0.2.0-rc1</small></div><pre><span class="out">f(x) = (x - 3)^2</span>
+<span class="out">Interval: [0, 6]</span>
+<span class="out">Minimum at: x = 2.9999999950</span>
+<span class="out">Minimum value: f(x) = 0.0000000000</span>
+<span class="out">Expected: x = 3.0000000000, f(x) = 0.0000000000</span>
+<span class="out">Iterations: 40</span>
+</pre></div>
+
+      <h3>8. Try it yourself</h3>
+      <p>Minimize <i>f</i>(<i>x</i>) = (<i>x</i> − 5)² on [0, 10].</p>
+
+      <details class="exercise-solution">
+        <summary>Solution to the exercise</summary>
+        <p>Change <code>return (x - 3.0) * (x - 3.0);</code> to <code>return (x - 5.0) * (x - 5.0);</code> and the interval to <code>0.0, 10.0</code>. The minimum is at <i>x</i> = 5.</p>
+      </details>
+    </section>
+
+    <!-- Tutorial 8 -->
+    <section id="tutorial-08">
+      <div class="section-anchor"></div>
+      <div class="eyebrow">Tutorial 8 · Simulate a changing system</div>
+      <h2>Simulate a changing system</h2>
+
+      <h3>1. What are we trying to solve?</h3>
+      <p>Solve the ordinary differential equation y′ = <i>y</i> with initial condition y(0) = 1. This models exponential growth. The analytical solution is y = e<sup><i>x</i></sup>.</p>
+
+      <h3>2. Understand the concept</h3>
+      <p>An ordinary differential equation (ODE) describes how a quantity changes over time. The equation y′ = <i>y</i> means the rate of change equals the current value. NUMERIX solves ODEs numerically using the Runge-Kutta 4th order (RK4) method, which takes small steps and tracks the solution.</p>
+
+      <h3>3. Example problem</h3>
+      <p>ODE: y′ = <i>y</i><br>Initial: y(0) = 1<br>Method: RK4<br>Step: 0.01, Steps: 100 (reaches <i>x</i> ≈ 1)</p>
+
+      <h3>4. Solution using NUMERIX</h3>
+      <div class="code-block"><small>C - Tutorial 8 example</small><pre><code>#include "numerix.h"
+
+#include &lt;math.h&gt;
+#include &lt;stdio.h&gt;
+
+static numerix_status ode_func(double x, const double *y, size_t dimension,
+                               double *dydx, void *user_data)
 {
     (void)x;
     (void)user_data;
-    if (dimension &lt; 2)
+    if (dimension != 1)
+    {
         return NUMERIX_STATUS_INVALID_DIMENSIONS;
-    dydx[0] = y[1];
-    dydx[1] = -y[0];
+    }
+    dydx[0] = y[0];
     return NUMERIX_STATUS_SUCCESS;
 }
 
 int main(void)
 {
-    numerix_ode_solution solution;
     numerix_error error;
     numerix_status status;
-    double y0[2] = {1.0, 0.0};
-    double step = 0.1;
-    size_t steps = 63;
-    size_t last;
 
-    memset(&amp;solution, 0, sizeof(solution));
+    double y0[] = { 1.0 };
+    double step = 0.01;
+    size_t steps = 100;
 
-    status = numerix_ode_rk4(
-        oscillator, NULL, 0.0, y0, 2, step, steps, &amp;solution, &amp;error);
+    numerix_ode_solution solution;
+
+    status = numerix_ode_rk4(ode_func, NULL, 0.0, y0, 1, step, steps, &amp;solution, &amp;error);
     if (status != NUMERIX_STATUS_SUCCESS)
     {
-        fprintf(stderr, "RK4 failed: %s\n", error.message);
+        fprintf(stderr, "ODE solve failed: %s\n", error.message);
         return 1;
     }
 
-    last = solution.points - 1;
-    printf("Final time:     %.6f\n", solution.x[last]);
-    printf("Final y[0]:     %.6f  (expected cos(6.3) ≈ 0.999859)\n",
-           solution.y[2 * last]);
-    printf("Final y[1]:     %.6f  (expected -sin(6.3) ≈ -0.016814)\n",
-           solution.y[2 * last + 1]);
-    printf("Function evaluations: %zu\n", solution.function_evaluations);
-    printf("Analytical at x=6.3: y1=cos(6.3)≈%.6f, y2=-sin(6.3)≈%.6f\n",
-           cos(6.3), -sin(6.3));
+    double x_final = solution.x[steps - 1];
+    double y_numeric = solution.y[steps - 1];
+    double y_analytic = exp(x_final);
+
+    printf("ODE: y' = y, y(0) = 1\n");
+    printf("Method: RK4\n");
+    printf("Step: %.2f, Steps: %zu\n", step, steps);
+    printf("Final x: %.4f\n", x_final);
+    printf("Numerical y(%.4f): %.10f\n", x_final, y_numeric);
+    printf("Analytic  y(%.4f) = e^x: %.10f\n", x_final, y_analytic);
+    printf("Absolute error: %.3e\n", fabs(y_numeric - y_analytic));
 
     numerix_ode_solution_destroy(&amp;solution);
 
-    return 0;
+    return fabs(y_numeric - y_analytic) &lt; 1e-3 ? 0 : 1;
 }
-</code><button class="copy-button">copy</button></div></div>
-    <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -I .\include .\tutorials\tutorial_12_ode_rk4.c `
-    .\libnumerix.a -lm -o .\tutorial_12_ode_rk4.exe
+</code></pre><button class="copy-button">copy</button></div></div>
 
-.\tutorial_12_ode_rk4.exe
-</code><button class="copy-button">copy</button></div></div>
-    <div class="terminal"><div><span>● ● ●</span><b>VERIFIED OUTPUT</b><small>Linux · libnumerix.a</small></div><pre><span class="out">Final time:     6.300000</span>
-<span class="out">Final y[0]:     0.999858  (expected cos(6.3) ≈ 0.999859)</span>
-<span class="out">Final y[1]:     -0.016809  (expected -sin(6.3) ≈ -0.016814)</span>
-<span class="out">Function evaluations: 252</span>
-<span class="out">Analytical at x=6.3: y1=cos(6.3)≈0.999859, y2=-sin(6.3)≈-0.016814</span>
+      <h3>5. Understand the code</h3>
+      <ul>
+        <li><code>ode_func</code> — The ODE callback. It writes the derivative into <code>dydx</code>. For y′ = <i>y</i>, we set <code>dydx[0] = y[0]</code>.</li>
+        <li><code>y0[]</code> — The initial state. y(0) = 1 means y0 = {1.0}.</li>
+        <li><code>numerix_ode_rk4</code> — Advances the solution from x0 using RK4 with the given step size and number of steps.</li>
+        <li><code>solution.x</code>, <code>solution.y</code> — Arrays of time points and solution values.</li>
+        <li><code>numerix_ode_solution_destroy</code> — Frees the solution arrays.</li>
+      </ul>
+
+      <h3>6. Run on Windows</h3>
+      <div class="code-block"><small>PowerShell · Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/07_ode_rk4.c build/windows-release/libnumerix.a -lm -o build/windows-release/tutorial_08_ode.exe
+.\build\windows-release\tutorial_08_ode.exe
+</pre><button class="copy-button">copy</button></div></div>
+
+      <h3>7. Expected output</h3>
+      <div class="terminal"><div><span>● ● ●</span><b>EXPECTED OUTPUT</b><small>Linux verification · libnumerix.a 0.2.0-rc1</small></div><pre><span class="out">ODE: y' = y, y(0) = 1</span>
+<span class="out">Method: RK4</span>
+<span class="out">Step: 0.01, Steps: 100</span>
+<span class="out">Final x: 0.9900</span>
+<span class="out">Numerical y(0.9900): 2.6912344721</span>
+<span class="out">Analytic  y(0.9900) = e^x: 2.6912344723</span>
+<span class="out">Absolute error: 2.202e-10</span>
 </pre></div>
-    <p>The ODE callback writes dimension derivatives into <code>dydx</code>. The solution (<code>numerix_ode_solution</code>) owns its <code>x</code> and <i>y</i> arrays and is destroyed with <code>numerix_ode_solution_destroy</code>. Final state matches the analytical harmonic-oscillator solution at <i>x</i>=6.3.</p>
 
-    <div class="callout"><b>Windows note.</b><span>All PowerShell commands assume MinGW-w64 GCC and the "MinGW Makefiles" CMake generator, producing <code>libnumerix.a</code>. Compile NUMERIX once, then compile each tutorial against that static library. <code>-lm</code> is required on MinGW for math functions; omit it only if your toolchain links libm by default. Native MSVC is configured but not yet validated for this showcase.</span></div>
+      <h3>8. Try it yourself</h3>
+      <p>Change the initial condition to y(0) = 2.</p>
+
+      <details class="exercise-solution">
+        <summary>Solution to the exercise</summary>
+        <p>Change <code>double y0[] = { 1.0 };</code> to <code>double y0[] = { 2.0 };</code>. Since y = C·e<sup><i>x</i></sup> and y(0) = 2, the solution is y = 2e<sup><i>x</i></sup>. At <i>x</i> ≈ 1, y ≈ 2 × 2.71828 ≈ 5.43656.</p>
+      </details>
+    </section>
+
+    <!-- Tutorial navigation -->
+    <div class="tutorial-nav">
+      <a href="#section-features">← Back to Feature Walkthrough</a>
+      <a href="#section-build">Build &amp; Execute →</a>
+    </div>
   </section>
 
 
-  <!-- Section 8: Build -->
-  <section id="section-build">
+  <!-- Section 8: Build --><section id="section-build">
     <div class="section-anchor"></div>
     <div class="eyebrow">8 · Build &amp; execute</div>
     <h2>Compilation and execution</h2>
 
-    <h3>Using CMake</h3>
-    <div class="code-block"><small>Shell</small><pre><code>cmake -S . -B cmake-build-release -DCMAKE_BUILD_TYPE=Release
-cmake --build cmake-build-release --parallel
-cmake -E chdir cmake-build-release ctest --output-on-failure
-cmake --install cmake-build-release --prefix /path/to/numerix
-</pre><button class="copy-button">copy</button></div></div>
+    <h3>Build the library first</h3>
+    <p>Run these PowerShell commands from the NUMERIX repository root. Build once before compiling the tutorials or feature demos.</p>
+    <div class="code-block"><small>PowerShell - Configure and build</small><pre><code>cmake -S . -B build/windows-release -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc
+cmake --build build/windows-release --parallel
+</code></pre><button class="copy-button">copy</button></div>
 
-    <h3>Using Make</h3>
-    <div class="code-block"><small>Shell</small><pre><code>make -j all
-make test
-make install PREFIX=/path/to/numerix
-</pre><button class="copy-button">copy</button></div></div>
-
-    <h3>Using PowerShell (Windows)</h3>
-    <div class="code-block"><small>PowerShell</small><pre><code>gcc -std=c11 -Iinclude tutorial.c libnumerix.a -lm -o tutorial.exe
-.\tutorial.exe
-</pre><button class="copy-button">copy</button></div></div>
-<p class="note">MinGW-w64 or MSYS2 required. Replace <code>gcc</code> with <code>clang</code> if using LLVM toolchain. Static library (<code>libnumerix.a</code>) and header (<code>include/numerix.h</code>) must be built first.</p>
-
-    <h3>Compiling an example against the static library</h3>
-    <div class="code-block"><small>Shell</small><pre><code>gcc -std=c11 -Iinclude tutorial.c libnumerix.a -lm -o tutorial
-./tutorial
-</pre><button class="copy-button">copy</button></div></div>
+    <h3>Compile and run the NUMERIX Demo Pack</h3>
+    <h4>1. Root finding recommendation</h4>
+    <div class="code-block"><small>PowerShell - Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/01_root_finding_recommendation.c build/windows-release/libnumerix.a -lm -o build/windows-release/01_root_finding_recommendation.exe
+.\build\windows-release\01_root_finding_recommendation.exe
+</code></pre><button class="copy-button">copy</button></div>
+    <h4>2. Linear algebra</h4>
+    <div class="code-block"><small>PowerShell - Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/02_linear_algebra.c build/windows-release/libnumerix.a -lm -o build/windows-release/02_linear_algebra.exe
+.\build\windows-release\02_linear_algebra.exe
+</code></pre><button class="copy-button">copy</button></div>
+    <h4>3. Differentiation</h4>
+    <div class="code-block"><small>PowerShell - Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/03_differentiation.c build/windows-release/libnumerix.a -lm -o build/windows-release/03_differentiation.exe
+.\build\windows-release\03_differentiation.exe
+</code></pre><button class="copy-button">copy</button></div>
+    <h4>4. Interpolation</h4>
+    <div class="code-block"><small>PowerShell - Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/04_interpolation.c build/windows-release/libnumerix.a -lm -o build/windows-release/04_interpolation.exe
+.\build\windows-release\04_interpolation.exe
+</code></pre><button class="copy-button">copy</button></div>
+    <h4>5. Integration</h4>
+    <div class="code-block"><small>PowerShell - Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/05_integration.c build/windows-release/libnumerix.a -lm -o build/windows-release/05_integration.exe
+.\build\windows-release\05_integration.exe
+</code></pre><button class="copy-button">copy</button></div>
+    <h4>6. Optimization</h4>
+    <div class="code-block"><small>PowerShell - Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/06_optimization.c build/windows-release/libnumerix.a -lm -o build/windows-release/06_optimization.exe
+.\build\windows-release\06_optimization.exe
+</code></pre><button class="copy-button">copy</button></div>
+    <h4>7. ODE RK4</h4>
+    <div class="code-block"><small>PowerShell - Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/07_ode_rk4.c build/windows-release/libnumerix.a -lm -o build/windows-release/07_ode_rk4.exe
+.\build\windows-release\07_ode_rk4.exe
+</code></pre><button class="copy-button">copy</button></div>
+    <h4>8. Expression engine</h4>
+    <div class="code-block"><small>PowerShell - Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/08_expression_engine.c build/windows-release/libnumerix.a -lm -o build/windows-release/08_expression_engine.exe
+.\build\windows-release\08_expression_engine.exe
+</code></pre><button class="copy-button">copy</button></div>
+    <h4>9. Piecewise functions</h4>
+    <div class="code-block"><small>PowerShell - Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/09_piecewise_functions.c build/windows-release/libnumerix.a -lm -o build/windows-release/09_piecewise_functions.exe
+.\build\windows-release\09_piecewise_functions.exe
+</code></pre><button class="copy-button">copy</button></div>
+    <h4>10. Multiple-root discovery</h4>
+    <div class="code-block"><small>PowerShell - Compile and run</small><pre><code>gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/10_multiple_root.c build/windows-release/libnumerix.a -lm -o build/windows-release/10_multiple_root.exe
+.\build\windows-release\10_multiple_root.exe
+</code></pre><button class="copy-button">copy</button></div>
 
     <h3>Using the installed library (CMake consumer)</h3>
+
     <div class="code-block"><small>CMake</small><pre><code>find_package(NUMERIX 0.2 CONFIG REQUIRED)
 add_executable(my_program main.c)
 target_link_libraries(my_program PRIVATE NUMERIX::numerix)
@@ -2291,7 +2031,7 @@ target_link_libraries(my_program PRIVATE NUMERIX::numerix)
 </main>
 
 <footer class="site-footer">
-  <span>NUMERIX · PROJECT SHOWCASE · 0.2.0-rc1</span>
+  <span>NUMERIX · PROJECT SHOWCASE</span>
   <span>Static site · no build step · open <code>index.html</code> in a browser</span>
   <a href="#section-introduction">Back to top ↑</a>
 </footer>

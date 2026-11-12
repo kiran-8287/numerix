@@ -132,7 +132,7 @@ static void test_root_accuracy(void)
             }
             else
             {
-                /* Bisection may finish from its certified bracket-width bound. */
+
                 CHECK(method == 0 && isnan(result.residual));
             }
             CHECK(result.estimated_error <= options.absolute_tolerance +

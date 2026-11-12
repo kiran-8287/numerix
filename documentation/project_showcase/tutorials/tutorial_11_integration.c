@@ -20,7 +20,7 @@ int main(void)
 
     numerix_options_init(&options);
 
-    /* Adaptive Simpson integration of sin(x) on [0, pi]. */
+
     status = numerix_integrate_adaptive_simpson(
         sin_func, NULL, 0.0, pi, &options, 24, &result, &error);
     if (status != NUMERIX_STATUS_SUCCESS)

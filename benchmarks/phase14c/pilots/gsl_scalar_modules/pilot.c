@@ -11,7 +11,7 @@
 #include <string.h>
 #include <time.h>
 
-/* Small API/measurement smoke pilot only. It is not a benchmark study. */
+
 typedef int (*call_fn)(void *, double *, long long *);
 typedef struct {
     const char *library, *version, *method, *competitor, *class_name;

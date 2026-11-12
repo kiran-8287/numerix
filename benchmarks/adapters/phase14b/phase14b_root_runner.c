@@ -6,8 +6,8 @@
 #define M_PI 3.141592653589793238462643383279502884
 #endif
 
-/* Phase 14B-only method-level root adapter. The included Phase 14 source is
- * read-only and supplies the frozen workload parser and callback definitions. */
+
+
 
 typedef struct root_discovery_metrics {
     size_t expected;
@@ -32,8 +32,8 @@ static void root_write_discovery_detail(const p14_problem *p,size_t index,
 static double phase14b_root_value(double x, void *data)
 {
     p14_problem *p=(p14_problem *)data;
-    if(p->model==100) return x<p->parameter[0]?-1.0:1.0; /* jump; no zero exists */
-    if(p->model==101) return NAN; /* callback failure fixture */
+    if(p->model==100) return x<p->parameter[0]?-1.0:1.0;
+    if(p->model==101) return NAN;
     return p14_root_value(x,data);
 }
 

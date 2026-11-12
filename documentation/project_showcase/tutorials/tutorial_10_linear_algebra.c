@@ -4,11 +4,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-/* Solve:
- *   2x + y = 5
- *   x  + 3y = 6
- * Expected: x = 1.8, y = 1.4
- */
+
+
+
+
+
 
 int main(void)
 {
@@ -20,17 +20,17 @@ int main(void)
     double residual = 0.0;
     size_t i;
 
-    /* Create the 2x2 matrix. */
+
     status = numerix_matrix_create(2, 2, &a, &error);
     if (status != NUMERIX_STATUS_SUCCESS)
     {
         fprintf(stderr, "matrix create failed: %s\n", error.message);
         return 1;
     }
-    a->data[0] = 2.0; a->data[1] = 1.0;   /* row 0: 2x +  y */
-    a->data[2] = 1.0; a->data[3] = 3.0;   /* row 1:  x + 3y */
+    a->data[0] = 2.0; a->data[1] = 1.0;
+    a->data[2] = 1.0; a->data[3] = 3.0;
 
-    /* Create the right-hand-side vector. */
+
     status = numerix_vector_create(2, &b, &error);
     if (status != NUMERIX_STATUS_SUCCESS)
     {
@@ -41,7 +41,7 @@ int main(void)
     b->data[0] = 5.0;
     b->data[1] = 6.0;
 
-    /* Call Gaussian elimination. */
+
     status = numerix_linear_solve_gaussian(a, b, NULL, &x, &residual, &error);
     if (status != NUMERIX_STATUS_SUCCESS)
     {
@@ -58,15 +58,15 @@ int main(void)
     if (residual != 0.0 || isfinite(residual))
         printf("Residual: %.3e\n", residual);
 
-    /* Save values before destroying (avoid use-after-free). */
+
     double x0 = x->data[0];
     double x1 = x->data[1];
 
-    /* Destroy all allocated objects on the success path. */
+
     numerix_vector_destroy(x);
     numerix_vector_destroy(b);
     numerix_matrix_destroy(a);
 
-    /* Verify: x=1.8, y=1.4 → 2(1.8)+1.4=5.0, 1.8+3(1.4)=6.0 ✓ */
+
     return (fabs(x0 - 1.8) < 1e-6 && fabs(x1 - 1.4) < 1e-6) ? 0 : 1;
 }

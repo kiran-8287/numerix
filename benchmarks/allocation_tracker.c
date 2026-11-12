@@ -1,4 +1,4 @@
-/* GNU/ELF linker wrapping. Used only in the separate, untimed memory binary. */
+
 #include "comparison.h"
 
 #include <stdint.h>
@@ -128,7 +128,7 @@ void *__wrap_calloc(size_t count, size_t bytes)
 
 void *__wrap_realloc(void *pointer, size_t bytes)
 {
-    /* Retain the old entry on failure. No benchmark uses realloc(p, 0). */
+
     void *replacement;
     size_t index;
     size_t old_index = TRACKED_POINTERS;

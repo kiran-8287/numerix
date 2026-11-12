@@ -20,7 +20,7 @@ int main(void)
     int info = -1;
     int nrhs = 1;
     char trans = 'N';
-    /* Column-major storage for the row-major mathematical matrix [[0,2],[1,3]]. */
+
     double factors[4] = {0.0, 1.0, 2.0, 3.0};
     double solution[2] = {4.0, 7.0};
 

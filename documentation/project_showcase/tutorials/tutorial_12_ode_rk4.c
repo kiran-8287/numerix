@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
-/* y1' = y2, y2' = -y1  (harmonic oscillator) */
+
 static numerix_status oscillator(double x, const double *y, size_t dimension,
                                   double *dydx, void *user_data)
 {
@@ -24,7 +24,7 @@ int main(void)
     numerix_status status;
     double y0[2] = {1.0, 0.0};
     double step = 0.1;
-    size_t steps = 63;  /* reaches x ≈ 6.3 ≈ 2*pi */
+    size_t steps = 63;
     size_t last;
 
     memset(&solution, 0, sizeof(solution));
@@ -43,8 +43,8 @@ int main(void)
     printf("Final y[1]:     %.6f  (expected -sin(6.3) ≈ -0.016814)\n", solution.y[2 * last + 1]);
     printf("Function evaluations: %zu\n", solution.function_evaluations);
 
-    /* Analytical check: y1(2π) = cos(2π) = 1, y2(2π) = -sin(2π) = 0.
-       We stop at 6.3, slightly before 2π ≈ 6.2832. */
+
+
     printf("Analytical at x=6.3: y1=cos(6.3)≈%.6f, y2=-sin(6.3)≈%.6f\n",
            cos(6.3), -sin(6.3));
 

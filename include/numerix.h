@@ -29,7 +29,7 @@ typedef enum numerix_status {
     NUMERIX_STATUS_INTERNAL_ERROR
 } numerix_status;
 
-/* Error output pointers may be NULL; status return values remain authoritative. */
+
 typedef struct numerix_error {
     numerix_status code;
     char message[NUMERIX_ERROR_MESSAGE_CAPACITY];
@@ -41,32 +41,32 @@ typedef double (*numerix_function)(double x, void *user_data);
 
 typedef struct numerix_scalar_problem {
     numerix_function function;
-    void *user_data; /* Borrowed; the caller retains ownership. */
+    void *user_data;
 } numerix_scalar_problem;
 
 typedef struct numerix_options {
-    /* Method-specific units; scalar roots use position units, never residual units. */
+
     double absolute_tolerance;
     double relative_tolerance;
     size_t maximum_iterations;
     size_t maximum_function_evaluations;
-    double maximum_execution_time_seconds; /* 0 disables the time limit. */
+    double maximum_execution_time_seconds;
 } numerix_options;
 
 typedef struct numerix_result {
     numerix_status status;
     double value;
     double estimated_error;
-    double residual; /* Method-specific; NAN when unavailable or inapplicable. */
+    double residual;
     size_t iterations;
     size_t function_evaluations;
     double execution_time_seconds;
-    const char *algorithm; /* Borrowed static string or NULL. */
+    const char *algorithm;
 } numerix_result;
 
 typedef struct numerix_context numerix_context;
 
-/* Phase 1: scalar root finding. result is written on success and failure. */
+
 numerix_status numerix_root_bisection(numerix_function function, void *user_data,
     double lower, double upper, const numerix_options *options,
     numerix_result *result, numerix_error *error);
@@ -86,7 +86,7 @@ numerix_status numerix_root_brent(numerix_function function, void *user_data,
     double lower, double upper, const numerix_options *options,
     numerix_result *result, numerix_error *error);
 
-/* Dynamically sized dense vector and row-major matrix types. */
+
 typedef struct numerix_vector { size_t size; double *data; } numerix_vector;
 typedef struct numerix_matrix { size_t rows; size_t columns; double *data; } numerix_matrix;
 typedef struct numerix_lu {
@@ -94,7 +94,7 @@ typedef struct numerix_lu {
     double *data;
     size_t *permutation;
     int sign;
-    double threshold; /* Relative scaled-pivot cutoff, dimension * DBL_EPSILON. */
+    double threshold;
 } numerix_lu;
 numerix_status numerix_vector_create(size_t size, numerix_vector **out, numerix_error *error);
 void numerix_vector_destroy(numerix_vector *vector);
@@ -120,7 +120,7 @@ numerix_status numerix_lu_decompose(const numerix_matrix *a, const numerix_optio
 void numerix_lu_destroy(numerix_lu *lu);
 numerix_status numerix_lu_solve(const numerix_lu *lu, const numerix_vector *b, numerix_vector **x, numerix_error *error);
 
-/* Numerical differentiation; h must be positive and finite. */
+
 numerix_status numerix_diff_forward(numerix_function f, void *data, double x, double h, const numerix_options *o, numerix_result *r, numerix_error *e);
 numerix_status numerix_diff_backward(numerix_function f, void *data, double x, double h, const numerix_options *o, numerix_result *r, numerix_error *e);
 numerix_status numerix_diff_central(numerix_function f, void *data, double x, double h, const numerix_options *o, numerix_result *r, numerix_error *e);
@@ -128,7 +128,7 @@ numerix_status numerix_diff_central_five_point(numerix_function f, void *data, d
 numerix_status numerix_diff_richardson(numerix_function f, void *data, double x, double h, const numerix_options *o, numerix_result *r, numerix_error *e);
 numerix_status numerix_diff_second(numerix_function f, void *data, double x, double h, const numerix_options *o, numerix_result *r, numerix_error *e);
 
-/* Interpolation uses distinct finite x values. Extrapolation is opt-in. */
+
 typedef struct numerix_interpolant { size_t size; double *x; double *coefficients; double minimum; double maximum; } numerix_interpolant;
 numerix_status numerix_interp_linear(double x0, double y0, double x1, double y1, double x, numerix_result *r, numerix_error *e);
 numerix_status numerix_interp_lagrange(const double *x, const double *y, size_t n, double query, int allow_extrapolation, numerix_result *r, numerix_error *e);
@@ -136,18 +136,18 @@ numerix_status numerix_interp_newton_create(const double *x, const double *y, si
 numerix_status numerix_interp_newton_evaluate(const numerix_interpolant *p, double query, int allow_extrapolation, numerix_result *r, numerix_error *e);
 void numerix_interpolant_destroy(numerix_interpolant *p);
 
-/* Finite-interval integration. Fixed rules use caller-selected panels. */
+
 numerix_status numerix_integrate_trapezoid(numerix_function f, void *data, double a, double b, size_t panels, const numerix_options *o, numerix_result *r, numerix_error *e);
 numerix_status numerix_integrate_simpson(numerix_function f, void *data, double a, double b, size_t panels, const numerix_options *o, numerix_result *r, numerix_error *e);
 numerix_status numerix_integrate_adaptive_simpson(numerix_function f, void *data, double a, double b, const numerix_options *o, size_t max_depth, numerix_result *r, numerix_error *e);
 
-/* Bounded one-dimensional minimization. */
+
 numerix_status numerix_optimize_golden_section(numerix_function f, void *data, double lower, double upper, const numerix_options *o, numerix_result *r, numerix_error *e);
 typedef double (*numerix_objective_function)(const double *x, size_t dimension, void *user_data);
 typedef numerix_status (*numerix_gradient_function)(const double *x, size_t dimension, double *gradient, void *user_data);
 numerix_status numerix_optimize_gradient_descent(numerix_objective_function objective, numerix_gradient_function gradient, void *data, const numerix_vector *initial, double initial_step, const numerix_options *o, numerix_vector **solution, numerix_result *result, numerix_error *e);
 
-/* Vector ODE callback writes dimension derivatives into dydx. */
+
 typedef numerix_status (*numerix_ode_function)(double x, const double *y, size_t dimension, double *dydx, void *user_data);
 typedef struct numerix_ode_solution { numerix_status status; size_t points; size_t dimension; double *x; double *y; size_t function_evaluations; } numerix_ode_solution;
 numerix_status numerix_ode_euler(numerix_ode_function f, void *data, double x0, const double *y0, size_t dimension, double step, size_t steps, numerix_ode_solution *out, numerix_error *e);
@@ -155,10 +155,10 @@ numerix_status numerix_ode_heun(numerix_ode_function f, void *data, double x0, c
 numerix_status numerix_ode_rk4(numerix_ode_function f, void *data, double x0, const double *y0, size_t dimension, double step, size_t steps, numerix_ode_solution *out, numerix_error *e);
 void numerix_ode_solution_destroy(numerix_ode_solution *solution);
 
-/*
- * Compiled expressions are immutable and may be evaluated repeatedly.
- * The caller owns an expression returned by compile and must destroy it.
- */
+
+
+
+
 typedef struct numerix_expression numerix_expression;
 
 numerix_status numerix_expression_compile(
@@ -174,10 +174,10 @@ numerix_status numerix_expression_evaluate(
 
 void numerix_expression_destroy(numerix_expression *expression);
 
-/*
- * A callback context borrows its expression. Use one context per active
- * numerical call; it records the latest evaluation error for inspection.
- */
+
+
+
+
 typedef struct numerix_expression_callback_context {
     const numerix_expression *expression;
     numerix_status last_status;
@@ -199,7 +199,7 @@ numerix_status numerix_expression_callback_status(
 const numerix_error *numerix_expression_callback_error(
     const numerix_expression_callback_context *context);
 
-/* Phase 3: ordered, non-overlapping piecewise expression functions. */
+
 typedef struct numerix_piecewise_function numerix_piecewise_function;
 
 typedef enum numerix_discontinuity_type {
@@ -243,10 +243,10 @@ typedef struct numerix_piecewise_callback_context {
     numerix_error last_error;
 } numerix_piecewise_callback_context;
 
-/*
- * Added expressions are compiled and owned by the piecewise object. Finish
- * building the object before starting concurrent evaluations.
- */
+
+
+
+
 numerix_status numerix_piecewise_create(
     numerix_piecewise_function **function, numerix_error *error);
 numerix_status numerix_piecewise_add_expression(
@@ -257,12 +257,12 @@ numerix_status numerix_piecewise_evaluate(
     const numerix_piecewise_function *function, double x,
     double *value, numerix_error *error);
 void numerix_piecewise_destroy(numerix_piecewise_function *function);
-/* Returns the unique finite segment endpoints in increasing order. */
+
 numerix_status numerix_piecewise_get_boundaries(
     const numerix_piecewise_function *function, double *boundaries,
     size_t capacity, size_t *boundary_count, numerix_error *error);
 
-/* direction is -1 for a left limit and +1 for a right limit. */
+
 numerix_status numerix_piecewise_estimate_one_sided_limit(
     const numerix_piecewise_function *function, double boundary, int direction,
     const numerix_options *options, double *limit,
@@ -276,7 +276,7 @@ numerix_status numerix_piecewise_analyze_boundaries(
     numerix_piecewise_boundary_report *reports, size_t capacity,
     size_t *report_count, numerix_error *error);
 
-/* Probe an interval uniformly; candidates are numerical suspicion only. */
+
 numerix_status numerix_piecewise_scan_interval(
     const numerix_piecewise_function *function, double lower, double upper,
     size_t samples, numerix_piecewise_candidate *candidates,
@@ -291,18 +291,18 @@ numerix_status numerix_piecewise_callback_status(
 const numerix_error *numerix_piecewise_callback_error(
     const numerix_piecewise_callback_context *context);
 
-/* Integration splits at known segment boundaries and rejects interval gaps. */
+
 numerix_status numerix_piecewise_integrate_trapezoid(
     const numerix_piecewise_function *function, double lower, double upper,
     size_t panels_per_segment, const numerix_options *options,
     numerix_result *result, numerix_error *error);
-/* Refuses a finite-difference stencil that crosses a suspected boundary. */
+
 numerix_status numerix_piecewise_diff_central(
     const numerix_piecewise_function *function, double x, double step,
     const numerix_options *options, numerix_result *result,
     numerix_error *error);
 
-/* Phase 4: explainable recommendations and root-solver orchestration. */
+
 typedef enum numerix_problem_category {
     NUMERIX_PROBLEM_ROOT_FINDING = 0,
     NUMERIX_PROBLEM_LINEAR_ALGEBRA,
@@ -531,14 +531,14 @@ typedef struct numerix_execution_output {
     numerix_root_selection_report root_selection;
 } numerix_execution_output;
 
-/* Vector and ODE outputs are owned by this object until it is destroyed. */
+
 numerix_status numerix_execute_recommended(
     const numerix_recommendation_request *request,
     const numerix_execution_options *execution_options,
     numerix_execution_output *output, numerix_error *error);
 void numerix_execution_output_destroy(numerix_execution_output *output);
 
-/* Phase 6: post-execution numerical diagnostics. */
+
 typedef enum numerix_reliability_class {
     NUMERIX_RELIABILITY_INCONCLUSIVE = 0,
     NUMERIX_RELIABILITY_ACCEPTABLE,
@@ -633,18 +633,18 @@ typedef struct numerix_diagnostics_report {
     numerix_diagnostic_record diagnostics[4];
 } numerix_diagnostics_report;
 
-/* Applies only matching prior callback-root evidence; never changes execution overrides. */
+
 numerix_status numerix_recommend_algorithm_with_diagnostics(
     const numerix_recommendation_request *request,
     const numerix_recommendation_request *prior_request,
     const numerix_diagnostics_report *prior_report,
     numerix_recommendation *recommendation, numerix_error *error);
 
-/*
- * Analyze an existing execution without changing it. The report owns an
- * optional residual_vector and must be released with the destroy function.
- * Only diagnostics supported by the request and execution outputs are set.
- */
+
+
+
+
+
 numerix_status numerix_diagnostics_analyze(
     const numerix_recommendation_request *request,
     const numerix_execution_output *output,
@@ -661,10 +661,10 @@ typedef struct numerix_sensitivity_report {
     int has_relative_sensitivity;
     double relative_sensitivity;
     size_t function_evaluations;
-    const char *method; /* Borrowed static string. */
+    const char *method;
 } numerix_sensitivity_report;
 
-/* Uses Richardson finite differences; the callback is evaluated additionally. */
+
 numerix_status numerix_diagnostics_scalar_sensitivity(
     numerix_function function, void *user_data, double x, double step,
     const numerix_options *options, numerix_sensitivity_report *report,
@@ -676,7 +676,7 @@ typedef struct numerix_forward_error {
     double absolute_error;
     int has_relative_error;
     double relative_error;
-    const char *reference_description; /* Borrowed static string. */
+    const char *reference_description;
 } numerix_forward_error;
 
 numerix_status numerix_diagnostics_forward_error_scalar(
@@ -718,7 +718,7 @@ typedef struct numerix_multivariable_sensitivity {
     int uncertainty_is_estimated;
 } numerix_multivariable_sensitivity;
 
-/* The scalar objective callback reuses NUMERIX's optimization representation. */
+
 numerix_status numerix_diagnostics_multivariable_sensitivity(
     numerix_objective_function objective, void *user_data,
     const numerix_vector *point, double relative_step,
@@ -761,7 +761,7 @@ typedef struct numerix_convergence_report {
     int rate_uses_residuals_as_error_proxies;
 } numerix_convergence_report;
 
-/* Signed residual history; output order follows chronological input order. */
+
 numerix_status numerix_diagnostics_analyze_convergence(
     const double *residual_history, size_t observation_count,
     numerix_convergence_report *report, numerix_error *error);
@@ -776,12 +776,12 @@ typedef struct numerix_cancellation_report {
     int cancellation_suspected;
 } numerix_cancellation_report;
 
-/* Observes cancellation risk for NUMERIX-controlled subtraction a - b. */
+
 numerix_status numerix_diagnostics_check_subtraction(
     double a, double b, numerix_cancellation_report *report,
     numerix_error *error);
 
-/* Phase 5: managed root execution and resumable Bisection sessions. */
+
 typedef struct numerix_managed_execution numerix_managed_execution;
 
 typedef enum numerix_execution_state
@@ -831,10 +831,10 @@ typedef struct numerix_execution_step
 
 typedef struct numerix_periodic_diagnostics numerix_periodic_diagnostics;
 
-/*
- * Bounded residual-history observer intended for a Phase 5 step callback.
- * It performs no solver calls and is not internally synchronized.
- */
+
+
+
+
 numerix_status numerix_periodic_diagnostics_create(
     size_t history_capacity, size_t every_n_observations,
     numerix_periodic_diagnostics **observer, numerix_error *error);
@@ -917,24 +917,24 @@ typedef struct numerix_execution_summary
     numerix_root_selection_report root_history;
 } numerix_execution_summary;
 
-/*
- * The request and all input buffers are borrowed until destroy. All
- * implemented problem categories can be dispatched. Callbacks are synchronous;
- * step/event values are borrowed for the callback duration. Cancellation
- * requests are thread safe. Other queries and destruction must not race with
- * run or callbacks.
- */
+
+
+
+
+
+
+
 numerix_status numerix_managed_execution_create(
     const numerix_recommendation_request *request,
     const numerix_managed_execution_options *options,
     numerix_managed_execution **execution, numerix_error *error);
-/* Runs once to termination, or until a Bisection step callback requests pause. */
+
 numerix_status numerix_managed_execution_run(
     numerix_managed_execution *execution, numerix_error *error);
-/* Thread-safe request; observed at the next managed callback or safe point. */
+
 numerix_status numerix_managed_execution_request_cancel(
     numerix_managed_execution *execution);
-/* Pause is supported at Bisection step boundaries only. */
+
 numerix_status numerix_managed_execution_request_pause(
     numerix_managed_execution *execution);
 numerix_status numerix_managed_execution_resume(
@@ -945,14 +945,14 @@ numerix_status numerix_managed_execution_get_progress(
 numerix_status numerix_managed_execution_get_summary(
     const numerix_managed_execution *execution,
     numerix_execution_summary *summary, numerix_error *error);
-/* Output resources are borrowed from the execution until it is destroyed. */
+
 numerix_status numerix_managed_execution_get_output(
     const numerix_managed_execution *execution,
     const numerix_execution_output **output, numerix_error *error);
 void numerix_managed_execution_destroy(
     numerix_managed_execution *execution);
 
-/* Phase 7: bounded numerical discovery on a finite interval. */
+
 typedef enum numerix_root_discovery_kind
 {
     NUMERIX_ROOT_SIGN_CHANGING = 0,
@@ -975,12 +975,12 @@ typedef struct numerix_discovered_root
     numerix_algorithm refinement_algorithm;
     numerix_root_discovery_kind kind;
     numerix_root_verification verification;
-    /* Candidate interval from the detector; it is not a formal enclosure. */
+
     double candidate_lower;
     double candidate_upper;
     size_t merged_detections;
-    unsigned int evidence; /* Bit (1U << kind) for each merged detection. */
-    int has_multiplicity_estimate; /* Heuristic estimate, never exact proof. */
+    unsigned int evidence;
+    int has_multiplicity_estimate;
     unsigned int estimated_multiplicity;
     numerix_diagnostic_confidence multiplicity_confidence;
     numerix_root_condition_report conditioning;
@@ -1015,30 +1015,30 @@ typedef struct numerix_root_search_report
     size_t known_boundaries;
     size_t suspected_discontinuities;
     numerix_root_unresolved_interval *unresolved;
-    size_t unresolved_count; /* Total; storage may be truncated. */
+    size_t unresolved_count;
     size_t stored_unresolved_count;
     int unresolved_storage_truncated;
-    /* Capacities of the two returned arrays, grown only as results are stored. */
+
     size_t root_storage_capacity;
     size_t unresolved_storage_capacity;
-    /* Retained array bytes; excludes nested diagnostic records and allocator overhead. */
+
     size_t result_storage_bytes;
-    /* Cumulative successful allocations, including arrays later released in the search. */
+
     size_t root_storage_allocation_count;
     size_t unresolved_storage_allocation_count;
-    /* Peak and successful allocation count for direct discovery buffers only. */
+
     size_t workspace_peak_bytes;
     size_t workspace_allocation_count;
     int completed_normally;
     int resource_limit_reached;
-    int search_inconclusive; /* Set for performed searches; completeness is unproved. */
+    int search_inconclusive;
     double elapsed_seconds;
 } numerix_root_search_report;
 
-/*
- * Called synchronously at entry/exit and at configured evaluation intervals.
- * The report is borrowed/read-only. SUCCESS continues; any other status stops.
- */
+
+
+
+
 typedef numerix_status (*numerix_root_search_progress_callback)(
     const numerix_root_search_report *report, void *user_data);
 
@@ -1048,48 +1048,48 @@ typedef struct numerix_root_discovery_options
     size_t maximum_depth;
     size_t maximum_subdivisions;
     size_t maximum_candidates;
-    double residual_tolerance; /* Absolute function units, independent of x. */
-    double curvature_threshold; /* Normalized midpoint curvature in (0, 2]. */
-    double tangential_reduction; /* Required reduction relative to basin ends. */
+    double residual_tolerance;
+    double curvature_threshold;
+    double tangential_reduction;
     double merge_absolute_tolerance;
     double merge_relative_tolerance;
     int detect_tangential;
     int estimate_multiplicity;
     int estimate_condition;
     numerix_root_selection_options refinement;
-    size_t progress_interval; /* Evaluation attempts; start/end also notify. */
+    size_t progress_interval;
     numerix_root_search_progress_callback progress_callback;
     void *progress_user_data;
 } numerix_root_discovery_options;
 
-/* Initializes documented defaults for a bounded finite-interval search. */
+
 void numerix_root_discovery_options_init(numerix_root_discovery_options *options);
-/*
- * request supplies the existing representation and shared position/resource
- * options. Its category must be ROOT_FINDING. Bounds here override its bracket.
- * Inputs are borrowed during this synchronous call. Destroy every returned
- * report, including partial reports on failure, before reuse. A zero root count
- * means no roots were detected under this strategy; it does not prove none
- * exist. Callbacks should represent a stable function: samples are reused
- * within this call only.
- */
+
+
+
+
+
+
+
+
+
 numerix_status numerix_root_find_all(
     const numerix_recommendation_request *request, double lower, double upper,
     const numerix_root_discovery_options *options,
     numerix_root_search_report *report, numerix_error *error);
 void numerix_root_search_report_destroy(numerix_root_search_report *report);
 
-/* Returns a static readable name for a status code. */
+
 const char *numerix_status_string(numerix_status status);
-/* Records a bounded, copied error message; returns code even if error is NULL. */
+
 void numerix_error_clear(numerix_error *error);
 numerix_status numerix_error_set(numerix_error *error, numerix_status code,
                                  const char *message);
-/* Initializes recommended defaults or validates all shared option fields. */
+
 void numerix_options_init(numerix_options *options);
 numerix_status numerix_options_validate(const numerix_options *options,
                                         numerix_error *error);
-/* Problem borrows the callback and user_data; neither is freed by NUMERIX. */
+
 numerix_status numerix_scalar_problem_init(numerix_scalar_problem *problem,
                                           numerix_function function,
                                           void *user_data,
@@ -1097,10 +1097,10 @@ numerix_status numerix_scalar_problem_init(numerix_scalar_problem *problem,
 numerix_status numerix_scalar_problem_evaluate(
     const numerix_scalar_problem *problem, double x, double *value,
     numerix_error *error);
-/* Allocation ownership belongs to the caller; size zero returns NULL. */
+
 void *numerix_allocate(size_t size);
 void numerix_deallocate(void *memory);
-/* Context is opaque and caller-owned after success. NULL options use defaults. */
+
 numerix_status numerix_context_create(const numerix_options *options,
                                       numerix_context **context,
                                       numerix_error *error);

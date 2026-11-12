@@ -219,7 +219,7 @@ static int run_lapack_lu_factor(problem *p, double *checksum)
         free(pivots);
         return -1002;
     }
-    /* Explicit, timed row-major -> column-major conversion. */
+
     for (row = 0; row < p->n; ++row) {
         for (column = 0; column < p->n; ++column) {
             factors[(size_t)row + (size_t)column * (size_t)p->n] =
@@ -359,8 +359,8 @@ static double route_batch(problem *p, const route *r, unsigned int calls,
     return now_seconds(CLOCK_MONOTONIC_RAW) - wall_start;
 }
 
-/* Execute one wall-clock and one CPU-clock pass independently to avoid
- * double-invoking within a single elapsed-time sample. */
+
+
 static void write_batch(problem *p, const route *r, int batch_index,
                         const char *order, unsigned int calls)
 {
@@ -411,7 +411,7 @@ static void measure_problem(problem *p, route *routes, size_t route_count)
         unsigned int warmup;
         unsigned int calibration_calls = 1U;
 
-        /* Five fixed warmups plus one calibration call, recorded as six. */
+
         for (warmup = 0; warmup < WARMUP_CALLS - 1U; ++warmup) {
             if (routes[route_index].call(p, &checksum) != 0) {
                 fprintf(stderr, "warmup failed: %s / %s\n", p->id,
@@ -440,8 +440,8 @@ static void measure_problem(problem *p, route *routes, size_t route_count)
         char order_label[256] = {0};
         size_t used = 0U;
 
-        /* Two-route methods use a seeded random start then strict alternation;
-         * larger route sets use seeded Fisher-Yates. Order is persisted. */
+
+
         if (route_count == 2U) {
             size_t first = counterbalance_start ^ (size_t)(batch & 1);
             order[0] = first;

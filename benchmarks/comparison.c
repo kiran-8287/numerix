@@ -1,4 +1,4 @@
-/* Reproducible API-level benchmarks. Problem definitions are in benchmarks/README.md. */
+
 #ifndef _WIN32
 #define _POSIX_C_SOURCE 200809L
 #endif
@@ -421,7 +421,7 @@ static int prepare_inputs(workload *w)
                               0.25 / (double)(row + column + 1U));
                 }
                 w->matrix_data[row * p->size + column] = element;
-                w->right_data[row] += element; /* Known solution is all ones. */
+                w->right_data[row] += element;
             }
         }
         w->matrix.rows = p->size;
@@ -595,7 +595,7 @@ static void root_operation(workload *w, observation *o)
         if (o->status != GSL_SUCCESS) {
             return;
         }
-        /* Phase 10: a nonzero residual is not a position tolerance. */
+
         if (is_newton && observed_function_value(w, value) == 0.0) {
             o->value = value;
             return;
@@ -1315,7 +1315,7 @@ static void emit_workload(workload *w)
         setup_live_bytes = benchmark_memory_snapshot().live_bytes;
 #endif
         if (!memory_only) {
-            /* One warm-up; calibration uses powers of two until a batch is >=2 ms. */
+
             operation(w, &o, 0);
             while (time_batch(w, batch) < 0.002 && batch < 1048576U) {
                 batch *= 2U;
@@ -1500,7 +1500,7 @@ static void run_suite(void)
             }
             p = (problem){LINEAR, "hilbert", 1, 4, 0, 0, 0, 1, 0, 1,
                           1e-10, 1e-10, dimensions[dimension]};
-            /* Ill-conditioned factor/solve outcomes are retained and unranked. */
+
             run_case(&p, "pivoted_lu", "factor", "ill_conditioned_unranked", 1);
             run_case(&p, "pivoted_lu", "total", "ill_conditioned_unranked", 1);
         }
@@ -1780,7 +1780,7 @@ static void run_suite(void)
     p = (problem){CAPABILITY, "expression_evaluation", 0, 1, 0, 0, 0,
                   sin(0.7) + 0.49, 0, 1, 1e-10, 1e-10, 0};
     run_case(&p, "expression", "evaluate", "numerix_only", 0);
-    /* Capability root callbacks use the same polynomial as the direct API. */
+
     p = roots[0];
     p.category = CAPABILITY;
     p.name = "automatic_execution";

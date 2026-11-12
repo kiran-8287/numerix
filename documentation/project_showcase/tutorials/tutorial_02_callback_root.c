@@ -3,7 +3,7 @@
 #include <math.h>
 #include <stdio.h>
 
-/* f(x) = x^2 - 4 */
+
 static double f(double x, void *user_data)
 {
     (void)user_data;

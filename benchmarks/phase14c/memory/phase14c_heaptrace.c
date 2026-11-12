@@ -8,7 +8,7 @@
 #include <string.h>
 #include <unistd.h>
 
-/* Linux/glibc-only benchmark interposer. Its static table never allocates. */
+
 extern void *__libc_malloc(size_t);
 extern void *__libc_calloc(size_t, size_t);
 extern void *__libc_realloc(void *, size_t);
@@ -18,7 +18,7 @@ extern void *__libc_memalign(size_t, size_t);
 typedef struct pointer_record {
     void *pointer;
     size_t requested;
-    unsigned char state; /* 0 empty, 1 live, 2 tombstone */
+    unsigned char state;
 } pointer_record;
 
 #define RECORD_CAPACITY (1U << 18)
@@ -125,8 +125,8 @@ static void resolve_function_symbol(void *target, size_t target_size,
                                     const char *symbol_name)
 {
     void *symbol = dlsym(RTLD_NEXT, symbol_name);
-    /* POSIX defines dlsym results for function symbols; copying the object
-       representation avoids a non-ISO C object/function pointer cast. */
+
+
     if (symbol != NULL && target_size == sizeof(symbol)) {
         memcpy(target, &symbol, sizeof(symbol));
     }
@@ -210,8 +210,8 @@ static void resolve_next_symbols(void)
 
 void phase14c_heaptrace_begin(void)
 {
-    /* Resolve wrappers before the measured scope so dlsym initialization is
-       not attributed to the numerical operation. */
+
+
     if (atomic_load_explicit(&resolver_state, memory_order_acquire) != 2) {
         resolve_next_symbols();
     }

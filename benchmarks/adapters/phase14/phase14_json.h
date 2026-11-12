@@ -1,7 +1,7 @@
 #ifndef NUMERIX_PHASE14_JSON_H
 #define NUMERIX_PHASE14_JSON_H
 
-/* Small, allocation-free JSON token reader for the generated Phase 14 inputs. */
+
 #include <ctype.h>
 #include <errno.h>
 #include <stddef.h>

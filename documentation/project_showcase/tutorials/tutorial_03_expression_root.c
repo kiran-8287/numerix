@@ -12,7 +12,7 @@ int main(void)
     numerix_error error;
     numerix_status status;
 
-    /* 1. Compile the expression string. */
+
     status = numerix_expression_compile("x^2 - 4", &expression, &error);
     if (status != NUMERIX_STATUS_SUCCESS)
     {
@@ -20,7 +20,7 @@ int main(void)
         return 1;
     }
 
-    /* 2. Initialize the expression callback context (borrows the expression). */
+
     status = numerix_expression_callback_context_init(
         &callback_context, expression, &error);
     if (status != NUMERIX_STATUS_SUCCESS)
@@ -30,7 +30,7 @@ int main(void)
         return 1;
     }
 
-    /* 3. Solve through the expression callback adapter using Brent's method. */
+
     numerix_options_init(&options);
     status = numerix_root_brent(
         numerix_expression_callback,
@@ -54,7 +54,7 @@ int main(void)
     printf("Residual:  %.3e\n", result.residual);
     printf("Iterations: %zu\n", result.iterations);
 
-    /* 5. Destroy owned resources. */
+
     numerix_expression_destroy(expression);
 
     return fabs(result.value - 2.0) < 1e-6 ? 0 : 1;

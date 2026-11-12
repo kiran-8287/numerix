@@ -3,7 +3,7 @@
 #include <math.h>
 #include <stdio.h>
 
-/* Version A callback: f(x) = x^2 - 4 */
+
 static double f_callback(double x, void *user_data)
 {
     (void)user_data;
@@ -23,7 +23,7 @@ int main(void)
 
     numerix_options_init(&options);
 
-    /* ---------------- Version A: C callback ---------------- */
+
     status = numerix_root_brent(
         f_callback, NULL, 0.0, 3.0, &options, &result_a, &error);
     if (status != NUMERIX_STATUS_SUCCESS)
@@ -37,7 +37,7 @@ int main(void)
     printf("  Root:   %.10f\n", result_a.value);
     printf("  Residual: %.3e\n", result_a.residual);
 
-    /* ---------------- Version B: expression string ---------------- */
+
     status = numerix_expression_compile("x^2 - 4", &expression, &error);
     if (status != NUMERIX_STATUS_SUCCESS)
     {

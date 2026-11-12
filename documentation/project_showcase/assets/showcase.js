@@ -85,13 +85,20 @@
       menu.classList.add("open");
       overlay.style.display = "block";
       button.setAttribute("aria-expanded", "true");
+      menu.setAttribute("aria-hidden", "false");
+      menu.inert = false;
       document.body.style.overflow = "hidden";
+      closeButton.focus();
     }
     function closeMenu() {
       menu.classList.remove("open");
       overlay.style.display = "none";
       button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-label", "Open section menu");
+      menu.setAttribute("aria-hidden", "true");
+      menu.inert = true;
       document.body.style.overflow = "";
+      button.focus();
     }
     button.addEventListener("click", openMenu);
     closeButton.addEventListener("click", closeMenu);
@@ -149,7 +156,7 @@
 
   function initSectionHighlights() {
     const links = Array.from(
-      document.querySelectorAll("nav.section-nav a, .mobile-menu a")
+      document.querySelectorAll(".mobile-menu a")
     );
     const targets = links
       .map((link) => document.getElementById(link.getAttribute("href").slice(1)))

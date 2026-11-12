@@ -51,7 +51,7 @@ int main(void)
         return 1;
     }
 
-    /* Run once to completion (Bisection step callback fires at each step). */
+
     status = numerix_managed_execution_run(execution, &error);
     if (status != NUMERIX_STATUS_SUCCESS)
     {

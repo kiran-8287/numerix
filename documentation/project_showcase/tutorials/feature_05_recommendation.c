@@ -1,0 +1,48 @@
+#include "numerix.h"
+#include <math.h>
+#include <stdio.h>
+#include <string.h>
+
+static double quadratic(double x, void *data)
+{
+    (void)data;
+    return x * x - 2.0;
+}
+
+static double quadratic_derivative(double x, void *data)
+{
+    (void)data;
+    return 2.0 * x;
+}
+
+int main(void)
+{
+    numerix_recommendation_request request;
+    numerix_recommendation recommendation;
+    numerix_error error;
+    numerix_status status;
+
+    memset(&request, 0, sizeof(request));
+    request.category = NUMERIX_PROBLEM_ROOT_FINDING;
+    request.representation = NUMERIX_REPRESENTATION_CALLBACK;
+    request.function = quadratic;
+    request.derivative = quadratic_derivative;
+    request.problem.root.lower = 0.0;
+    request.problem.root.upper = 2.0;
+    request.problem.root.initial = 1.0;
+    request.problem.root.has_bracket = 1;
+    request.problem.root.has_initial = 1;
+
+    status = numerix_recommend_algorithm(&request, &recommendation, &error);
+    if (status != NUMERIX_STATUS_SUCCESS) {
+        fprintf(stderr, "recommendation failed: %s\n", error.message);
+        return 1;
+    }
+
+    printf("Recommended: %s\n",
+           numerix_algorithm_name(recommendation.recommended_algorithm));
+    printf("Reason: %s\n", recommendation.reason[0]);
+    printf("Limitation: %s\n", recommendation.limitation[0]);
+    printf("Suitability: %d\n", (int)recommendation.suitability);
+    return 0;
+}

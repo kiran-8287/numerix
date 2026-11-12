@@ -19,7 +19,7 @@ void numerix_benchmark_get_precision(numerix_benchmark_precision *precision)
 
 int numerix_benchmark_numerix_runs_first(uint64_t seed, size_t pair_index)
 {
-    /* Alternate within adjacent pairs; the seed selects each block's start. */
+
     size_t block = pair_index / 2U;
     unsigned int initial_orientation = (unsigned int)(seed & UINT64_C(1));
     unsigned int orientation = initial_orientation ^ (unsigned int)(block & 1U);
