@@ -1,6 +1,22 @@
 
 #include "numerix.h"
 #include <stdio.h>
+#include <math.h>
+
+static double pw_function(double x, void *data)
+{
+    numerix_piecewise_function *f = data;
+    double value = NAN;
+    numerix_error error;
+
+    numerix_status status =
+        numerix_piecewise_evaluate(f, x, &value, &error);
+
+    if (status != NUMERIX_STATUS_SUCCESS)
+        return NAN;
+
+    return value;
+}
 
 int main(void)
 {
@@ -11,28 +27,21 @@ int main(void)
     numerix_status status;
 
     status = numerix_piecewise_create(&f, &error);
-
     if (status != NUMERIX_STATUS_SUCCESS)
         goto fail;
 
     status = numerix_piecewise_add_expression(
-        f, 0.0, 1.0, 1, 0, "x - 0.5", &error
-    );
-
+        f, 0.0, 1.0, 1, 0, "x - 0.5", &error);
     if (status != NUMERIX_STATUS_SUCCESS)
         goto fail;
 
     status = numerix_piecewise_add_expression(
-        f, 1.0, 2.0, 1, 0, "x - 1.5", &error
-    );
-
+        f, 1.0, 2.0, 1, 0, "x - 1.5", &error);
     if (status != NUMERIX_STATUS_SUCCESS)
         goto fail;
 
     status = numerix_piecewise_add_expression(
-        f, 2.0, 3.0, 1, 1, "x - 2.5", &error
-    );
-
+        f, 2.0, 3.0, 1, 1, "x - 2.5", &error);
     if (status != NUMERIX_STATUS_SUCCESS)
         goto fail;
 
@@ -40,46 +49,32 @@ int main(void)
 
     printf("NUMERIX: Piecewise Root Finding\n\n");
 
-    status = numerix_root_brent(
-        numerix_piecewise_callback,
-        f, 0.0, 1.0,
-        &options, &result, &error
-    );
+    double lower[] = {0.1, 1.1, 2.1};
+    double upper[] = {0.9, 1.9, 2.9};
 
-    if (status != NUMERIX_STATUS_SUCCESS)
-        goto fail;
+    for (size_t i = 0; i < 3; i++)
+    {
+        status = numerix_root_brent(
+            pw_function,
+            f,
+            lower[i],
+            upper[i],
+            &options,
+            &result,
+            &error
+        );
 
-    printf("Root 1: %.10f\n", result.value);
+        if (status != NUMERIX_STATUS_SUCCESS)
+            goto fail;
 
-    status = numerix_root_brent(
-        numerix_piecewise_callback,
-        f, 1.0, 2.0,
-        &options, &result, &error
-    );
-
-    if (status != NUMERIX_STATUS_SUCCESS)
-        goto fail;
-
-    printf("Root 2: %.10f\n", result.value);
-
-    status = numerix_root_brent(
-        numerix_piecewise_callback,
-        f, 2.0, 3.0,
-        &options, &result, &error
-    );
-
-    if (status != NUMERIX_STATUS_SUCCESS)
-        goto fail;
-
-    printf("Root 3: %.10f\n", result.value);
+        printf("Root %zu: %.10f\n", i + 1, result.value);
+    }
 
     numerix_piecewise_destroy(f);
     return 0;
 
 fail:
-    fprintf(stderr, "Piecewise root-finding error: %s\n",
-            error.message);
-
+    fprintf(stderr, "Piecewise error: %s\n", error.message);
     numerix_piecewise_destroy(f);
     return 1;
 }
