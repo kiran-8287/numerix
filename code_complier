@@ -96,3 +96,6 @@ gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/09_piecewise_functions.c
 gcc -std=c11 -Wall -Wextra -I include NUMERIX_Demo_Pack/10_multiple_root.c build/windows-release/libnumerix.a -lm -o build/windows-release/10_multiple_root.exe
 
 .\build\windows-release\10_multiple_root.exe
+
+
+e^(-x)*sin(5*x) + x^3 - 4*x^2 + 2*x - 1

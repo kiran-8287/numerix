@@ -75,8 +75,7 @@ int main(void)
 
                                       
     numerix_options_init(&options);
-
-                                        
+                                  
     status = numerix_root_brent(
         numerix_expression_callback,
         &context,
