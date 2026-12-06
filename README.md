@@ -12,7 +12,41 @@ root discovery still have method-specific limitations; a successful status is
 not a general accuracy certificate. See the [tolerance guide](documentation/api/tolerances.md)
 and [release contract](documentation/api/release_contract.md).
 
+## Try NUMERIX
+
+Use NUMERIX when a C program needs a numerical method and enough diagnostic output to inspect how the method arrived at its result. You can call the library from your own program, run the CLI for a scalar example, or compile the [standalone demo pack](NUMERIX_Demo_Pack/README.md).
+
+![NUMERIX project showcase overview](documentation/readme-images/numerix-showcase-overview.webp)
+
+Open [the project showcase](documentation/project_showcase/index.html) in a browser from a local checkout. It has diagrams, code, sample output, and build commands for each walkthrough.
+
+On Linux with GCC and CMake installed, run these commands from the repository root. Windows users can follow the [MinGW instructions](#windows-mingw-release-build), then run `numerix_cli.exe` from that build directory.
+
+```bash
+cmake -S . -B build/linux-gcc-release -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc
+cmake --build build/linux-gcc-release --parallel
+ctest --test-dir build/linux-gcc-release --output-on-failure
+./build/linux-gcc-release/numerix_cli --eval 'sin(pi/2)+x^2' 2
+./build/linux-gcc-release/numerix_cli --root 'x^2-2' 0 2
+```
+
+The first CLI example evaluates to 5. The second demonstrates solving for the positive square root of 2 in a bracket. For embedding, start with the [public header](include/numerix.h) and [external C example](#external-c-application-integration).
+
+| Supplying a function | Following an execution |
+| --- | --- |
+| ![Showcase comparison of a C callback and an expression string for the same root problem](documentation/readme-images/numerix-expression-showcase.webp) | ![Bisection step diagram with the showcase’s sample execution trace](documentation/readme-images/numerix-bisection-execution.webp) |
+
+## Read and interpret a result
+
+- **Represent the problem.** Use a C callback for application code, or compile a string and pass it through the expression callback adapter where supported. Piecewise functions can describe separate intervals and expose one-sided boundary behavior.
+- **Choose and run a method.** Call a specific algorithm or use recommendation and managed execution for supported problems. A fallback portfolio records the attempts it makes. Step callbacks expose progress for supported algorithms.
+- **Check the evidence.** Read the returned status, residual, and any convergence or diagnostic fields. Position tolerance and residual measure different quantities. Multiple-root discovery can return unresolved intervals, so treat the reported roots as candidates found within the search budget.
+- **Compare like with like.** The [comparative reports](#benchmarks) distinguish matched methods from best-available comparisons and record which runtime, accuracy, or memory measurements actually exist.
+
+NUMERIX is a [team project](documentation/team_contributions.md). The documented original responsibilities cover root finding and repository maintenance (Sai Kiran), differentiation (Saketh), and interpolation and library research (Jahnavi).
+
 ## Contents
+
 
 1. [Project overview and features](#project-overview-and-features)
 2. [Platforms and compilers](#platforms-and-compilers)
